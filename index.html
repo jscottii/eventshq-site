@@ -486,7 +486,10 @@ footer .sp{margin-left:auto}
     $("lEmail").textContent = user.email;
     if (user.picture){ $("lPic").src = user.picture; $("lPic").hidden = false; }
     window.scrollTo(0, 0);
-    var apps = org ? (org.apps || []).filter(function(a){ return a.url; }) : [];
+    /* Apps Script links need the Workspace form (/a/macros/<domain>/) or Google shows
+       "unable to open the file" to anyone signed in to more than one account. */
+    var wsUrl = function(u){ return (u && user.hd) ? u.replace("https://script.google.com/macros/s/", "https://script.google.com/a/macros/" + user.hd + "/s/") : u; };
+    var apps = org ? (org.apps || []).filter(function(a){ return a.url; }).map(function(a){ return { group: a.group, name: a.name, note: a.note, url: wsUrl(a.url), crews: wsUrl(a.crews) }; }) : [];
     if (!org || !apps.length){
       $("lOrgTag").textContent = "Signed in";
       $("lOrg").textContent = org ? org.name : "No events yet";
