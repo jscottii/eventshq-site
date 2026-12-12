@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EventsHQ</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- One EventsHQ app (an event's HQ, its volunteer guide, Planning) shown inside eventshq.online.
+     app.html?t=<title>&u=<the app's script.google.com link>. Only Apps Script web app links are opened. -->
+<style>
+:root{--ink:#11152a;--paper:#f1f0ec;--white:#fff;--ember:#ff5a1f;--flare:#ffb020;--muted:#4a5065;--grid:rgba(17,21,42,.06);
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;border-radius:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:14px;padding:0 16px;height:52px;flex:0 0 auto;background:var(--paper);border-bottom:3px solid var(--ink)}
+.logo{text-decoration:none;color:inherit;font:900 22px/1 var(--display);letter-spacing:.01em;white-space:nowrap}
+.logo em{font-style:normal;color:var(--ember)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.acts{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;
+  padding:9px 12px;border:2px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .07s,box-shadow .07s,background .1s}
+.btn:hover{background:var(--flare)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+main{flex:1 1 auto;display:flex;min-height:0}
+#frame{flex:1 1 auto;width:100%;border:0;background:var(--white)}
+.gate{margin:auto;width:min(520px,100% - 32px);background:var(--white);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px}
+.gate h1{font:900 clamp(30px,6vw,42px)/.95 var(--display);text-transform:uppercase;margin:10px 0 12px}
+.gate p{margin:0 0 18px;color:var(--muted)}
+.tip{flex:0 0 auto;padding:6px 16px;border-bottom:2px solid var(--ink);background:var(--white);font-size:13px;color:var(--muted)}
+.tip a{color:var(--ink);font-weight:700}
+@media (max-width:560px){.top .mono.kind{display:none}.acts .btn{padding:8px 9px;font-size:11px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./" aria-label="EventsHQ home">EVENTS<em>HQ</em></a>
+  <span class="mono name" id="name"></span>
+  <div class="acts"><a class="btn" id="newtab" href="#" target="_blank" rel="noopener">New tab</a><a class="btn" href="./">All apps</a></div>
+</header>
+<div class="tip" id="tip" hidden>Seeing a Google sign-in or "can't open" message below? <a id="tipLink" href="#" target="_blank" rel="noopener">Open it in a new tab</a> once to sign in or approve it. After that it opens here.</div>
+<main id="main">
+  <section class="gate" id="gate" hidden>
+    <span class="mono">EventsHQ</span>
+    <h1>That link isn't an EventsHQ app</h1>
+    <p>Go back to the launcher and pick an app from there.</p>
+    <a class="btn" href="./">Back to EventsHQ</a>
+  </section>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search), u = q.get("u") || "", t = (q.get("t") || "EventsHQ").slice(0, 80);
+  var $ = function(id){ return document.getElementById(id); };
+  /* only Apps Script web apps (an event's HQ, a volunteer guide, Planning, the network view) */
+  var ok = /^https:\/\/script\.google\.com\/(a\/macros\/[a-z0-9.-]+\/s|macros\/s)\/[A-Za-z0-9_-]+\/(exec|dev)(\?[^#]*)?$/.test(u);
+  $("name").textContent = t; document.title = t + " · EventsHQ";
+  if (!ok){ $("gate").hidden = false; $("newtab").hidden = true; return; }
+  $("newtab").href = u; $("tipLink").href = u;
+  var f = document.createElement("iframe");
+  f.id = "frame"; f.title = t; f.src = u; f.setAttribute("allow", "clipboard-write; fullscreen");
+  $("main").appendChild(f);
+  /* the first time someone opens an app that runs as them, Google asks them to approve it, and that screen won't
+     show inside another site: after a moment, offer the new-tab way in (it stays out of the way once it's approved) */
+  try { if (!localStorage.getItem("ehq.seen." + u)) { $("tip").hidden = false; localStorage.setItem("ehq.seen." + u, "1"); } } catch(e){ $("tip").hidden = false; }
+})();
+</script>
+</body>
+</html>
