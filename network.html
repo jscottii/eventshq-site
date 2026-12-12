@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Network · EventsHQ</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* The network view (Events HQ · Network), opened inside this page after one Google sign-in here.
+   The app checks the sign-in with Google and its own access list; this page only passes it along. */
+window.NET = {
+  googleClientId: "966279770862-8rrkisrd7i2gfr4tda61j3vockeh59qo.apps.googleusercontent.com",
+  app: "https://script.google.com/macros/s/AKfycbyyvsjNiiki8OqBJmfoi-s3NfVxcgcO0BYue095Cd-pHYhYCo9KW6SKb9IrIztst0VQUA/exec",
+  contact: "jonathan.scott@acts2.network"
+};
+</script>
+<style>
+:root{--ink:#11152a;--paper:#f1f0ec;--white:#fff;--ember:#ff5a1f;--flare:#ffb020;--muted:#4a5065;--grid:rgba(17,21,42,.06);
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--hard:4px 4px 0 var(--ink)}
+*{box-sizing:border-box;border-radius:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:14px;padding:0 16px;height:52px;flex:0 0 auto;background:var(--paper);border-bottom:3px solid var(--ink)}
+.logo{text-decoration:none;color:inherit;font:900 22px/1 var(--display);letter-spacing:.01em}
+.logo em{font-style:normal;color:var(--ember)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.who{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0}
+.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;
+  padding:9px 12px;border:2px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .07s,box-shadow .07s,background .1s}
+.btn:hover{background:var(--flare)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.primary{background:var(--ember)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+main{flex:1 1 auto;display:flex;min-height:0}
+#frame{flex:1 1 auto;width:100%;border:0;background:var(--white)}
+.gate{margin:auto;width:min(520px,100% - 32px);background:var(--white);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px}
+.gate h1{font:900 clamp(34px,6vw,46px)/.95 var(--display);text-transform:uppercase;margin:10px 0 12px}
+.gate p{margin:0 0 18px;color:var(--muted)}
+.gate .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.loading{position:absolute;inset:52px 0 0;display:grid;place-items:center;pointer-events:none}
+.loading div{border:3px solid var(--ink);background:var(--white);box-shadow:var(--hard);padding:12px 16px}
+@media (max-width:560px){.who span{display:none}.top .mono.tagline{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./" aria-label="EventsHQ home">EVENTS<em>HQ</em></a>
+  <span class="mono tagline">Network</span>
+  <div class="who" id="who" hidden><span class="mono" id="email"></span><button class="btn" type="button" id="out">Sign out</button></div>
+</header>
+<main id="main">
+  <section class="gate" id="gate" hidden>
+    <span class="mono">Events HQ · Network</span>
+    <h1>Sign in to see your regions</h1>
+    <p id="gateMsg">Use the Google account you were added with. You'll see registrations for the regions you look after.</p>
+    <div class="row"><div id="gbtn"></div><a class="btn" id="ask" href="#">Ask for access</a></div>
+  </section>
+</main>
+<div class="loading" id="loading" hidden><div class="mono">Opening the network view…</div></div>
+
+<script>
+(function(){
+  var C = window.NET, KEY = "ehq.session", TKEY = "ehq.idt";
+  var $ = function(id){ return document.getElementById(id); };
+  var get = function(k){ try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch(e){ return null; } };
+  var put = function(k, v){ try { sessionStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+  var del = function(k){ try { sessionStorage.removeItem(k); } catch(e){} };
+  var qs = new URLSearchParams(location.search);
+  $("ask").href = "mailto:" + C.contact + "?subject=" + encodeURIComponent("Network view access");
+
+  function decodeJwt(t){
+    var p = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); while (p.length % 4) p += "=";
+    return JSON.parse(decodeURIComponent(atob(p).split("").map(function(c){ return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2); }).join("")));
+  }
+  /* a token still good for at least two more minutes */
+  function token(){ var t = get(TKEY); return t && t.exp * 1000 > Date.now() + 120000 ? t.t : ""; }
+
+  /* load the app in the frame: with the Google sign-in the first time, with the app's own session key after that */
+  function open(q){
+    var u = new URL(C.app);
+    Object.keys(q).forEach(function(k){ if (q[k]) u.searchParams.set(k, q[k]); });
+    u.searchParams.set("parent", location.origin);
+    var f = $("frame");
+    if (!f){ f = document.createElement("iframe"); f.id = "frame"; f.title = "Events HQ · Network"; f.setAttribute("allow", "clipboard-write"); $("main").appendChild(f); f.addEventListener("load", function(){ $("loading").hidden = true; }); }
+    $("gate").hidden = true; $("loading").hidden = false;
+    f.src = u.toString();
+  }
+  function start(){
+    var u = get(KEY), t = token();
+    if (!t){ showGate(); return; }
+    $("who").hidden = false; $("email").textContent = (u && u.email) || "";
+    open({ idt: t, region: qs.get("region") || "", view: qs.get("view") || "" });
+  }
+  function showGate(msg){
+    var f = $("frame"); if (f) f.remove();
+    $("who").hidden = true; $("gate").hidden = false; $("loading").hidden = true;
+    if (msg) $("gateMsg").textContent = msg;
+    initGoogle();
+  }
+  /* the app asks for another region: reload the frame with its session key (or a fresh sign-in) */
+  window.addEventListener("message", function(e){
+    if (!/^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(e.origin) && e.origin !== "https://script.google.com") return;
+    var d = e.data; if (!d || d.ehq !== "region" || typeof d.region !== "string") return;
+    var q = { region: d.region }; if (/^[a-z0-9]{20,}$/i.test(d.k || "")) q.k = d.k; else if (token()) q.idt = token(); else { showGate("Your sign-in ran out. Sign in again."); return; }
+    try { var u = new URL(location.href); u.searchParams.set("region", d.region); history.replaceState(null, "", u.toString()); } catch(x){}
+    open(q);
+  });
+
+  function onCredential(resp){
+    try {
+      var p = decodeJwt(resp.credential);
+      put(KEY, { email: p.email, hd: p.hd || "", name: p.name || "", picture: p.picture || "" });
+      put(TKEY, { t: resp.credential, exp: p.exp });
+      start();
+    } catch(e){ $("gateMsg").textContent = "Sign-in didn't work. Please try again."; }
+  }
+  var gReady = false;
+  function initGoogle(){
+    if (gReady) return; gReady = true;
+    var s = document.createElement("script");
+    s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.defer = true;
+    s.onload = function(){
+      var u = get(KEY);
+      google.accounts.id.initialize({ client_id: C.googleClientId, callback: onCredential, auto_select: true, context: "signin", login_hint: (u && u.email) || undefined });
+      google.accounts.id.renderButton($("gbtn"), { theme: "filled_black", size: "large", shape: "rectangular", text: "signin_with", width: 260 });
+      if (u && u.email) google.accounts.id.prompt();   /* already signed in on the homepage: one tap, often none */
+    };
+    document.head.appendChild(s);
+  }
+  $("out").onclick = function(){ del(KEY); del(TKEY); try { google.accounts.id.disableAutoSelect(); } catch(e){} location.href = "./"; };
+  start();
+})();
+</script>
+</body>
+</html>
