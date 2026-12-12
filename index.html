@@ -30,7 +30,9 @@ window.EHQ = {
      - redirect: send them straight to one app instead of the launcher.
      - apps: tiles on the group's launcher. Tiles with no url are hidden.
      This list is public (anyone can view the page source). The real
-     access check is each Apps Script deployment's "Who has access". */
+     access check is each Apps Script deployment's "Who has access";
+     the network view (network.html) checks the Google sign-in itself
+     against the Access tab of its workbook. */
   orgs: [
     {
       id: "acts2",
@@ -39,7 +41,7 @@ window.EHQ = {
       emails: [],
       redirect: "",
       apps: [
-        { group: "Network", name: "Events HQ · Network", note: "Every Ignition by region, view only", url: "" },
+        { group: "Network", name: "Events HQ · Network", note: "Registrations by region, view only", url: "network.html" },
         { group: "Ignition 2027", name: "Atlanta", note: "Fri 2/12 – Sat 2/13",
           url: "https://script.google.com/macros/s/AKfycbwe5JpWZy48x6T1c18pEf-es-ZzSPxft1P21E3700_6LVUIZGy4TwVTD1AHiFBHTMkP/exec",
           crews: "https://script.google.com/macros/s/AKfycbyb4-vV6qsefwj-JtZHKne1XHu6Tm6-lxRHly9GB5eAFvQXQ-EtK5HkW1YnWATZ50kFbA/exec" },
@@ -488,7 +490,7 @@ footer .sp{margin-left:auto}
     window.scrollTo(0, 0);
     /* Apps Script links need the Workspace form (/a/macros/<domain>/) or Google shows
        "unable to open the file" to anyone signed in to more than one account. */
-    var wsUrl = function(u){ return (u && user.hd) ? u.replace("https://script.google.com/macros/s/", "https://script.google.com/a/macros/" + user.hd + "/s/") : u; };
+    var wsUrl = function(u){ return (u && user.hd && /^https:/.test(u)) ? u.replace("https://script.google.com/macros/s/", "https://script.google.com/a/macros/" + user.hd + "/s/") : u; };
     var apps = org ? (org.apps || []).filter(function(a){ return a.url; }).map(function(a){ return { group: a.group, name: a.name, note: a.note, url: wsUrl(a.url), crews: wsUrl(a.crews) }; }) : [];
     if (!org || !apps.length){
       $("lOrgTag").textContent = "Signed in";
@@ -496,8 +498,8 @@ footer .sp{margin-left:auto}
       var dom = (user.hd || user.email.split("@")[1] || "");
       $("lBody").innerHTML = '<div class="l-empty"><h2>' + (org ? "Nothing open yet." : "We don't have your group yet.") + '</h2><p>' +
         (org ? "Your group is set up, but no events are linked to this page yet." :
-               "There's no EventsHQ workspace for <b>" + esc(dom) + "</b>. If your group should have one, check that you signed in with your work or ministry account, or ask about setting one up.") +
-        '</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn dark" type="button" id="swAcct">Use a different account</button>' +
+               "There's no EventsHQ workspace for <b>" + esc(dom) + "</b>. If you were added to the network view to see your region's registrations, open it below. Otherwise check that you signed in with your work or ministry account, or ask about setting one up.") +
+        '</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn primary" href="network.html">Open the network view</a><button class="btn dark" type="button" id="swAcct">Use a different account</button>' +
         '<a class="btn" href="mailto:' + esc(C.contact) + '?subject=' + encodeURIComponent("EventsHQ access for " + dom) + '">Request access</a></div></div>';
       $("swAcct").onclick = signOut;
       return;
@@ -520,12 +522,14 @@ footer .sp{margin-left:auto}
       var p = decodeJwt(resp.credential);
       var user = { email: p.email, hd: p.hd || "", name: p.name || "", picture: p.picture || "" };
       store.set(user);
+      try { sessionStorage.setItem("ehq.idt", JSON.stringify({ t: resp.credential, exp: p.exp })); } catch(e){}   /* network.html passes it to the network view, which checks it with Google */
       showLaunch(user);
     } catch(e){ alert("Sign-in didn't work. Please try again."); }
   }
 
   function signOut(){
     store.clear();
+    try { sessionStorage.removeItem("ehq.idt"); } catch(e){}
     try { google.accounts.id.disableAutoSelect(); } catch(e){}
     showHome();
     location.hash = "#signin";
