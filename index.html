@@ -491,7 +491,9 @@ footer .sp{margin-left:auto}
     /* Apps Script links need the Workspace form (/a/macros/<domain>/) or Google shows
        "unable to open the file" to anyone signed in to more than one account. */
     var wsUrl = function(u){ return (u && user.hd && /^https:/.test(u)) ? u.replace("https://script.google.com/macros/s/", "https://script.google.com/a/macros/" + user.hd + "/s/") : u; };
-    var apps = org ? (org.apps || []).filter(function(a){ return a.url; }).map(function(a){ return { group: a.group, name: a.name, note: a.note, url: wsUrl(a.url), crews: wsUrl(a.crews) }; }) : [];
+    /* Apps Script links open inside eventshq.online (app.html); anything else (network.html) as it is */
+    var wrap = function(u, title){ return /^https:\/\/script\.google\.com\//.test(u || "") ? "app.html?t=" + encodeURIComponent(title) + "&u=" + encodeURIComponent(u) : u; };
+    var apps = org ? (org.apps || []).filter(function(a){ return a.url; }).map(function(a){ var t = /^Events HQ/.test(a.name) ? a.name : a.name + " HQ"; return { group: a.group, name: a.name, note: a.note, url: wrap(wsUrl(a.url), t), crews: a.crews ? wrap(wsUrl(a.crews), a.name + " volunteer guide") : "" }; }) : [];
     if (!org || !apps.length){
       $("lOrgTag").textContent = "Signed in";
       $("lOrg").textContent = org ? org.name : "No events yet";
@@ -511,7 +513,7 @@ footer .sp{margin-left:auto}
     $("lBody").innerHTML = groups.map(function(g){
       return '<div class="l-group"><span class="mono">' + esc(g) + '</span><div class="tiles">' + by[g].map(function(a){
         return '<article class="t"><div class="t-top"></div><div class="t-body"><h3>' + esc(a.name) + '</h3><p>' + esc(a.note || "") + '</p></div>' +
-          '<div class="t-act"><a class="btn sm primary" href="' + esc(a.url) + '">Open HQ</a>' +
+          '<div class="t-act"><a class="btn sm primary" href="' + esc(a.url) + '">' + (/^Events HQ/.test(a.name) ? "Open" : "Open HQ") + '</a>' +
           (a.crews ? '<a class="btn sm" href="' + esc(a.crews) + '">Volunteer guide</a>' : "") + '</div></article>';
       }).join("") + '</div></div>';
     }).join("");
