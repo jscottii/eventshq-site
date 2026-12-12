@@ -12,7 +12,8 @@
    The app checks the sign-in with Google and its own access list; this page only passes it along. */
 window.NET = {
   googleClientId: "966279770862-8rrkisrd7i2gfr4tda61j3vockeh59qo.apps.googleusercontent.com",
-  app: "https://script.google.com/macros/s/AKfycbyyvsjNiiki8OqBJmfoi-s3NfVxcgcO0BYue095Cd-pHYhYCo9KW6SKb9IrIztst0VQUA/exec",
+  /* the Acts2 form of the link: the app is open to Acts2 accounts only until the Workspace admin allows public web apps */
+  app: "https://script.google.com/a/macros/acts2.network/s/AKfycbyyvsjNiiki8OqBJmfoi-s3NfVxcgcO0BYue095Cd-pHYhYCo9KW6SKb9IrIztst0VQUA/exec",
   contact: "jonathan.scott@acts2.network"
 };
 </script>
@@ -57,7 +58,7 @@ main{flex:1 1 auto;display:flex;min-height:0}
   <section class="gate" id="gate" hidden>
     <span class="mono">Events HQ · Network</span>
     <h1>Sign in to see your regions</h1>
-    <p id="gateMsg">Use the Google account you were added with. You'll see registrations for the regions you look after.</p>
+    <p id="gateMsg">Sign in with your Acts2 Google account. You'll see registrations for the regions you look after.</p>
     <div class="row"><div id="gbtn"></div><a class="btn" id="ask" href="#">Ask for access</a></div>
   </section>
 </main>
