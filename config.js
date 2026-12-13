@@ -47,7 +47,7 @@ window.EHQ = {
           crews: "https://script.google.com/macros/s/AKfycbysD-mjuaee4Me-5-2ET3qTGNp7-NGnxf4a2qF6hjtB4WY3CDxrL-LsgnwFbFNIIBtj/exec" },
         { kind: "hq", group: "Ignition 2026", name: "NorCal", note: "Fri 10/23 – Sat 10/24", url: "" },
         { kind: "hq", group: "Ignition 2026", name: "SoCal", note: "Fri 11/6 – Sat 11/7", url: "" },
-        { kind: "network", name: "Events HQ · Network", note: "Every Ignition's registrations, one region at a time. View only.", url: "network.html" }
+        { kind: "network", name: "Events HQ · Network", note: "Every Ignition in one place, one city at a time. View only, open to everyone at Acts2.", url: "network.html" }
       ]
     }
   ]
