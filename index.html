@@ -20,7 +20,8 @@
 .chain .link{align-self:center;font-family:var(--display);font-weight:900;font-size:52px;line-height:1}
 .reels{background:var(--ink);color:var(--paper)}
 .reels .s-head p{color:#c9cad3}
-.reel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.reel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:1100px){.reel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .reel{margin:0;background:var(--paper);color:var(--ink);border:3px solid var(--paper);box-shadow:8px 8px 0 var(--ember)}
 .reel-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:3px solid var(--ink);background:var(--white)}
 .reel-top .tile{width:18px;height:18px;border:2px solid var(--ink)}
@@ -124,7 +125,7 @@
   <section class="s reels" id="reels">
     <div class="wrap">
       <div class="s-head"><span class="mono">02 / See it work</span><h2>See it move.</h2>
-        <p>Both reels use made-up demo data.</p></div>
+        <p>All three use made-up demo data.</p></div>
       <div class="reel-grid">
         <figure class="reel">
           <div class="reel-top"><span class="tile" style="background:#6B5BFF"></span><b>Events Planning</b><span class="mono">Plan an event</span></div>
@@ -135,6 +136,11 @@
           <div class="reel-top"><span class="tile" style="background:#FF5A1F"></span><b>Events HQ</b><span class="mono">Run the day</span></div>
           <video poster="media/hq-reel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Events HQ: an event dashboard with crews, open slots and registration"><source src="media/hq-reel.webm" type="video/webm"><source src="media/hq-reel.mp4" type="video/mp4"></video>
           <figcaption>See who's short, find a swap, watch registrations come in.</figcaption>
+        </figure>
+        <figure class="reel">
+          <div class="reel-top"><span class="tile" style="background:#FFB020"></span><b>EventsCrews</b><span class="mono">For volunteers</span></div>
+          <video poster="media/crews-reel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="EventsCrews: a volunteer types their name and sees their crews, lead and schedule"><source src="media/crews-reel.webm" type="video/webm"><source src="media/crews-reel.mp4" type="video/mp4"></video>
+          <figcaption>Volunteers type their name and see their crew, lead and times.</figcaption>
         </figure>
       </div>
     </div>
