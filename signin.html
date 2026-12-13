@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in · EventsHQ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+<style>
+body{min-height:100vh;display:flex;flex-direction:column}
+.gate{flex:1;display:grid;place-items:center;padding:48px 20px}
+.card{width:min(520px,100%);background:var(--white);border:3px solid var(--ink);box-shadow:var(--hard-lg)}
+.card-top{background:var(--ember);border-bottom:3px solid var(--ink);padding:22px 26px}
+.card-top h1{font-size:clamp(40px,8vw,58px);line-height:.92}
+.card-body{padding:24px 26px 28px;display:grid;gap:16px}
+.card-body p{color:var(--muted);margin:0}
+.steps-mini{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.steps-mini li{display:flex;gap:10px;align-items:baseline;font-size:14px}
+.steps-mini b{font-family:var(--mono);font-size:12px;border:2px solid var(--ink);padding:1px 6px;background:var(--paper)}
+.gbtn{min-height:44px}
+.state{border:2px solid var(--ink);padding:12px 14px;background:var(--paper);font-size:14px}
+.state.bad{border-left:8px solid var(--ember)}
+.state.ok{border-left:8px solid var(--teal)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.fine{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="EventsHQ home">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#FF5A1F"/><g fill="#fff"><rect x="29" y="31" width="18" height="18"/><rect x="51" y="31" width="18" height="18"/><rect x="29" y="55" width="18" height="18"/><rect x="51" y="55" width="18" height="18"/><rect x="73" y="55" width="18" height="18"/><rect x="29" y="79" width="18" height="18"/><rect x="51" y="79" width="18" height="18"/><rect x="73" y="79" width="18" height="18"/></g><rect x="73" y="31" width="18" height="18" fill="#11152A"/></svg>
+      <b>EVENTS<em>HQ</em></b>
+    </a>
+    <a class="btn sm" href="./" style="margin-left:auto">Back to the site</a>
+  </div>
+</header>
+
+<main class="gate">
+  <section class="card" aria-labelledby="h">
+    <div class="card-top"><span class="mono">Sign in</span><h1 id="h">Sign in to your events.</h1></div>
+    <div class="card-body">
+      <p id="lead">Use the Google account your group uses. We check it, then take you to your group's planning and event dashboards.</p>
+      <ul class="steps-mini" id="how">
+        <li><b>1</b><span>Sign in with Google.</span></li>
+        <li><b>2</b><span>We check your account is verified and which group it belongs to.</span></li>
+        <li><b>3</b><span>You land on your events: plan in Events Planning, run each event from its HQ.</span></li>
+      </ul>
+      <div class="state" id="state" hidden></div>
+      <div class="gbtn" id="gbtn"></div>
+      <div class="row" id="acts" hidden></div>
+      <p class="fine" id="off" hidden>Sign-in isn't switched on for this site yet.</p>
+      <p class="fine">Signing in shares your name, email and picture with this page for this browser tab only. <a href="privacy.html">Privacy</a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var C = window.EHQ, S = C.session;
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  /* where to go after signing in: events.html, or a page of this site that asked (?next=network.html) */
+  var next = new URLSearchParams(location.search).get("next") || "";
+  if (!/^[a-z0-9-]+\.html(\?[^#<>"']*)?$/i.test(next)) next = "events.html";
+
+  function decodeJwt(t){
+    var p = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); while (p.length % 4) p += "=";
+    return JSON.parse(decodeURIComponent(atob(p).split("").map(function(c){ return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2); }).join("")));
+  }
+  function show(kind, html, actions){
+    var st = $("state"); st.hidden = false; st.className = "state " + kind; st.innerHTML = html;
+    var a = $("acts"); a.innerHTML = actions || ""; a.hidden = !actions;
+    var sw = document.getElementById("swAcct"); if (sw) sw.onclick = function(){ S.clear(); try { google.accounts.id.disableAutoSelect(); } catch(e){} location.replace("signin.html"); };
+  }
+  /* the checks: a verified Google address, not expired, and a group that has EventsHQ */
+  function validate(p, cred){
+    if (!p || !p.email) return show("bad", "Google didn't say who signed in. Try again.");
+    if (String(p.email_verified) !== "true") return show("bad", "Google hasn't verified <b>" + esc(p.email) + "</b>, so it can't be used here.", '<button class="btn" type="button" id="swAcct">Use a different account</button>');
+    if (!(Number(p.exp) * 1000 > Date.now())) return show("bad", "That sign-in has already expired. Try again.");
+    var user = { email: p.email, hd: p.hd || "", name: p.name || "", picture: p.picture || "" };
+    var org = C.findOrg(user.email, user.hd);
+    S.set(user);
+    try { sessionStorage.setItem("ehq.idt", JSON.stringify({ t: cred, exp: p.exp })); } catch(e){}   /* the network view checks this token with Google itself */
+    if (!org && next === "events.html"){
+      var dom = user.hd || user.email.split("@")[1] || "";
+      return show("bad", "You're signed in as <b>" + esc(user.email) + "</b>, but there's no EventsHQ group for <b>" + esc(dom) + "</b> yet. " +
+        "If you were added to the network view to see your region's registrations, open it. Otherwise sign in with your work or ministry account.",
+        '<a class="btn primary" href="network.html">Open the network view</a><button class="btn" type="button" id="swAcct">Use a different account</button>' +
+        '<a class="btn" href="mailto:' + esc(C.contact) + '?subject=' + encodeURIComponent("EventsHQ access for " + dom) + '">Request access</a>');
+    }
+    show("ok", "Signed in as <b>" + esc(user.email) + "</b>" + (org ? " · " + esc(org.name) : "") + ". Taking you to your events…");
+    location.replace(org && org.redirect && next === "events.html" ? org.redirect : next);
+  }
+
+  /* already signed in this tab: offer to continue rather than signing in again */
+  var have = S.get();
+  if (have && have.email){
+    show("ok", "You're signed in as <b>" + esc(have.email) + "</b>.", '<a class="btn primary" href="' + esc(next) + '">Continue</a><button class="btn" type="button" id="swAcct">Use a different account</button>');
+  }
+
+  if (!C.googleClientId){ $("off").hidden = false; return; }
+  var s = document.createElement("script");
+  s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.defer = true;
+  s.onload = function(){
+    google.accounts.id.initialize({ client_id: C.googleClientId, auto_select: false, ux_mode: "popup", context: "signin",
+      callback: function(resp){ try { validate(decodeJwt(resp.credential), resp.credential); } catch(e){ show("bad", "Sign-in didn't work. Please try again."); } } });
+    google.accounts.id.renderButton($("gbtn"), { theme: "filled_black", size: "large", shape: "rectangular", text: "signin_with", logo_alignment: "left", width: 300 });
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

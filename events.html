@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your events · EventsHQ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+<script>
+  /* not signed in this tab: go and sign in first (local ?preview= skips this) */
+  (function(){
+    var local = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || location.protocol === "file:";
+    var pv = local && new URLSearchParams(location.search).get("preview");
+    if (!pv && !(window.EHQ.session.get() || {}).email) location.replace("signin.html");
+  })();
+</script>
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,2fr);gap:24px;align-items:start;margin-top:40px}
+.flow .arrow{align-self:center;font-family:var(--display);font-weight:900;font-size:56px;line-height:1;color:var(--ink)}
+.plan{background:var(--white);border:3px solid var(--ink);box-shadow:var(--hard)}
+.plan .t-top{background:var(--violet)}
+.plan h3{font-size:38px}
+.plan .types{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.plan .types span{font-family:var(--mono);font-size:11px;font-weight:600;border:2px solid var(--ink);padding:2px 7px;text-transform:uppercase;letter-spacing:.04em}
+.step-tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:600;background:var(--ink);color:var(--paper);padding:3px 8px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+.l-group:first-child{margin-top:0}
+.t.off{opacity:.55}
+.t-act .ask{align-self:center;font-size:13px;font-weight:600;color:var(--muted);margin-left:auto}
+.ask-line{margin-top:22px;font-size:14px;color:var(--muted)}
+.ask-line a,.t-act .ask{color:var(--ink)}
+.t.off .t-top{background:var(--muted)}
+.net{margin-top:44px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:3px solid var(--ink);background:var(--white);padding:18px 20px;box-shadow:var(--hard)}
+.net h3{font-size:30px}
+.net p{color:var(--muted);font-size:14px;margin-top:4px}
+@media (max-width:900px){
+  .flow{grid-template-columns:1fr}
+  .flow .arrow{transform:rotate(90deg);justify-self:center;font-size:44px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="EventsHQ home">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#FF5A1F"/><g fill="#fff"><rect x="29" y="31" width="18" height="18"/><rect x="51" y="31" width="18" height="18"/><rect x="29" y="55" width="18" height="18"/><rect x="51" y="55" width="18" height="18"/><rect x="73" y="55" width="18" height="18"/><rect x="29" y="79" width="18" height="18"/><rect x="51" y="79" width="18" height="18"/><rect x="73" y="79" width="18" height="18"/></g><rect x="73" y="31" width="18" height="18" fill="#11152A"/></svg>
+      <b>EVENTS<em>HQ</em></b>
+    </a>
+    <button class="btn sm" id="out" type="button" style="margin-left:auto">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <div class="l-head">
+    <div class="wrap">
+      <div><span class="mono" id="tag">Your events</span><h1 id="org">Your events</h1></div>
+      <div class="who-am-i"><img id="pic" alt="" hidden><span id="email"></span></div>
+    </div>
+  </div>
+  <div class="wrap" id="body"></div>
+  <div class="wrap l-foot"><p class="mono" style="color:var(--muted)">Each app may ask you to approve access the first time you open it.</p></div>
+</main>
+
+<script>
+(function(){
+  var C = window.EHQ, S = C.session;
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var local = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || location.protocol === "file:";
+  var pv = local && new URLSearchParams(location.search).get("preview");
+  var user = pv ? { email: pv, hd: pv.split("@")[1] || "", picture: "" } : S.get();
+  if (!user || !user.email) return;
+
+  $("out").onclick = function(){ S.clear(); location.replace("./"); };
+  $("email").textContent = user.email;
+  if (user.picture){ $("pic").src = user.picture; $("pic").hidden = false; }
+
+  var org = C.findOrg(user.email, user.hd);
+  if (org && org.redirect && !pv){ location.replace(org.redirect); return; }
+
+  /* Apps Script links need the Workspace form (/a/macros/<domain>/) or Google shows
+     "unable to open the file" to anyone signed in to more than one account. */
+  var ws = function(u){ return (u && user.hd && /^https:/.test(u)) ? u.replace("https://script.google.com/macros/s/", "https://script.google.com/a/macros/" + user.hd + "/s/") : u; };
+  /* Apps Script links open inside eventshq.online (app.html); anything else (network.html) as it is */
+  var wrap = function(u, title){ return /^https:\/\/script\.google\.com\//.test(u || "") ? "app.html?t=" + encodeURIComponent(title) + "&u=" + encodeURIComponent(u) : u; };
+
+  var apps = org ? (org.apps || []) : [];
+  var plan = apps.filter(function(a){ return a.kind === "planning" && a.url; })[0];
+  var hqs = apps.filter(function(a){ return a.kind === "hq"; });
+  var net = apps.filter(function(a){ return a.kind === "network" && a.url; })[0];
+
+  if (!org){
+    var dom = user.hd || user.email.split("@")[1] || "";
+    $("tag").textContent = "Signed in"; $("org").textContent = "We don't have your group yet.";
+    $("body").innerHTML = '<div class="l-empty"><p>There\'s no EventsHQ workspace for <b>' + esc(dom) + '</b>. If you were added to the network view to see your region\'s registrations, open it. Otherwise sign in with your work or ministry account.</p>' +
+      '<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn primary" href="network.html">Open the network view</a><a class="btn dark" href="signin.html">Use a different account</a>' +
+      '<a class="btn" href="mailto:' + esc(C.contact) + '?subject=' + encodeURIComponent("EventsHQ access for " + dom) + '">Request access</a></div></div>';
+    return;
+  }
+  $("org").textContent = org.name;
+
+  var groups = [], by = {};
+  hqs.forEach(function(a){ var g = a.group || "Events"; if (!by[g]){ by[g] = []; groups.push(g); } by[g].push(a); });
+  var tile = function(a){
+    if (!a.url) return '<article class="t off"><div class="t-top"></div><div class="t-body"><h3>' + esc(a.name) + '</h3><p>' + esc(a.note || "") + '</p></div><div class="t-act"><span class="mono" style="color:var(--muted)">Finished</span></div></article>';
+    return '<article class="t"><div class="t-top"></div><div class="t-body"><h3>' + esc(a.name) + '</h3><p>' + esc(a.note || "") + '</p></div>' +
+      '<div class="t-act"><a class="btn sm primary" href="' + esc(wrap(ws(a.url), a.name + " HQ")) + '">Open HQ</a>' +
+      (a.crews ? '<a class="btn sm" href="' + esc(wrap(ws(a.crews), a.name + " volunteer guide")) + '">Volunteer guide</a>' : "") +
+      '<a class="ask" href="network.html?view=request&amp;region=' + encodeURIComponent(a.name) + '">Ask for access</a></div></article>';
+  };
+
+  var planHtml = plan ? '<section><span class="step-tag">1 · Plan</span><article class="plan"><div class="t-top"></div><div class="t-body"><h3>' + esc(plan.name) + '</h3><p>' + esc(plan.note || "") + '</p>' +
+      '<div class="types"><span>League</span><span>Tournament</span><span>Tournament day</span><span>Multi-day</span></div></div>' +
+      '<div class="t-act"><a class="btn sm primary" href="' + esc(wrap(ws(plan.url), plan.name)) + '">Open Planning</a></div></article></section>' : "";
+  var hqHtml = '<section><span class="step-tag">' + (plan ? "2 · " : "") + 'Run each event</span>' + (groups.length ? groups.map(function(g){
+      return '<div class="l-group"><span class="mono">' + esc(g) + '</span><div class="tiles">' + by[g].map(tile).join("") + '</div></div>';
+    }).join("") + '<p class="ask-line">Can\'t open a city\'s HQ? <a href="network.html?view=request">Ask for access</a>. Jon and that city\'s leads get the request.</p>' : '<p class="l-empty">No event dashboards yet. Plan an event first, and its HQ shows up here.</p>') + '</section>';
+
+  $("body").innerHTML = (plan ? '<div class="flow">' + planHtml + '<span class="arrow" aria-hidden="true">&rarr;</span>' + hqHtml + '</div>' : '<div style="margin-top:40px">' + hqHtml + '</div>') +
+    (net ? '<div class="net"><div><h3>' + esc(net.name) + '</h3><p>' + esc(net.note || "") + '</p></div><a class="btn" href="' + esc(net.url) + '">Open the network view</a></div>' : "");
+})();
+</script>
+</body>
+</html>

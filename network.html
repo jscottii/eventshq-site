@@ -93,7 +93,8 @@ main{flex:1 1 auto;display:flex;min-height:0}
   }
   function start(){
     var u = get(KEY), t = token();
-    if (!t){ showGate(); return; }
+    if (!t && !(u && u.email)){ location.replace("signin.html?next=" + encodeURIComponent("network.html" + location.search)); return; }   /* never signed in this tab: the sign-in page checks them first */
+    if (!t){ showGate("Your sign-in ran out. Sign in again."); return; }
     $("who").hidden = false; $("email").textContent = (u && u.email) || "";
     open({ idt: t, region: qs.get("region") || "", view: qs.get("view") || "" });
   }
