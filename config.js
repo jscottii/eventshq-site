@@ -39,7 +39,7 @@ window.EHQ = {
         { kind: "hq", group: "Ignition 2027", name: "Chicago", note: "Fri 3/19 – Sat 3/20",
           url: "https://script.google.com/macros/s/AKfycbysO3woWepmPypDlQ4ru_peE3KnBuD5gQD4sb88f-HVpvm4S-9W8Oa19l8vk7br3Ezd/exec",
           crews: "https://script.google.com/macros/s/AKfycbwqs3sbHF5ouKcFM9kRnvYpSMzbieo9ws2A7aVRfjrfZ0i6k1XdUQcGTe59nEar-AV0UQ/exec" },
-        { kind: "hq", group: "Ignition 2027", name: "Austin", note: "Fri 4/9 – Sat 4/10 (TBD)",
+        { kind: "hq", group: "Ignition 2027", name: "Austin", note: "Sat 4/10 · Mini-Ignition",
           url: "https://script.google.com/macros/s/AKfycbwm5HrSM7x-YxgbC1Xonnh1ijr4QSzxDyxdtqMYu6mGrG-pY2zYebbU6Jryz9zMvd2w/exec",
           crews: "https://script.google.com/macros/s/AKfycbxCWNkTTbaLzUY2GSUg4_MaFNg_AF_YaDrt1Humu7CccU-T34IV7xHyBqoBLt7O7AgH-A/exec" },
         { kind: "hq", group: "Ignition 2027", name: "Vancouver", note: "Dates TBD",
