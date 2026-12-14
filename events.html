@@ -104,7 +104,7 @@
 
   var groups = [], by = {};
   hqs.forEach(function(a){ var g = a.group || "Events"; if (!by[g]){ by[g] = []; groups.push(g); } by[g].push(a); });
-  /* every city opens view only (the network view: anyone at Acts2, no contact details); editing is in its own HQ */
+  /* every city opens view only (the network view: people on the Access list, no contact details); editing is in its own HQ */
   var view = function(a){ return "network.html?region=" + encodeURIComponent(a.name); };
   var tile = function(a){
     var finished = !a.url;
@@ -119,7 +119,7 @@
       '<div class="t-act"><a class="btn sm primary" href="' + esc(wrap(ws(plan.url), plan.name)) + '">Open Planning</a></div></article></section>' : "";
   var hqHtml = '<section><span class="step-tag">' + (plan ? "2 · " : "") + 'Run each event</span>' + (groups.length ? groups.map(function(g){
       return '<div class="l-group"><span class="mono">' + esc(g) + '</span><div class="tiles">' + by[g].map(tile).join("") + '</div></div>';
-    }).join("") + '<p class="ask-line">Everyone at Acts2 can view every city. To make changes in a city\'s HQ, <a href="network.html?view=request">ask to edit</a>. Jon and that city\'s leads get the request.</p>' : '<p class="l-empty">No event dashboards yet. Plan an event first, and its HQ shows up here.</p>') + '</section>';
+    }).join("") + '<p class="ask-line">Viewing is for people Jon has added. To make changes in a city\'s HQ, <a href="network.html?view=request">ask to edit</a>. Jon and that city\'s leads get the request.</p>' : '<p class="l-empty">No event dashboards yet. Plan an event first, and its HQ shows up here.</p>') + '</section>';
 
   $("body").innerHTML = (plan ? '<div class="flow">' + planHtml + '<span class="arrow" aria-hidden="true">&rarr;</span>' + hqHtml + '</div>' : '<div style="margin-top:40px">' + hqHtml + '</div>') +
     (net ? '<div class="net"><div><h3>' + esc(net.name) + '</h3><p>' + esc(net.note || "") + '</p></div><a class="btn" href="' + esc(net.url) + '">Open the network view</a></div>' : "");
