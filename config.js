@@ -42,12 +42,12 @@ window.EHQ = {
         { kind: "hq", group: "Ignition 2027", name: "Austin", note: "Sat 4/10 · Mini-Ignition",
           url: "https://script.google.com/macros/s/AKfycbwm5HrSM7x-YxgbC1Xonnh1ijr4QSzxDyxdtqMYu6mGrG-pY2zYebbU6Jryz9zMvd2w/exec",
           crews: "https://script.google.com/macros/s/AKfycbxCWNkTTbaLzUY2GSUg4_MaFNg_AF_YaDrt1Humu7CccU-T34IV7xHyBqoBLt7O7AgH-A/exec" },
-        { kind: "hq", group: "Ignition 2027", name: "Vancouver", note: "Dates TBD",
+        { kind: "hq", group: "Ignition 2027", name: "Vancouver", note: "Sat 4/3",
           url: "https://script.google.com/macros/s/AKfycbx87rcT41DLHOuuvwRyOlEXAdFvKpFWriY03dEys49rc9iZTlX2uermvNLVMl9qdHk/exec",
           crews: "https://script.google.com/macros/s/AKfycbysD-mjuaee4Me-5-2ET3qTGNp7-NGnxf4a2qF6hjtB4WY3CDxrL-LsgnwFbFNIIBtj/exec" },
         { kind: "hq", group: "Ignition 2026", name: "NorCal", note: "Fri 10/23 – Sat 10/24", url: "" },
         { kind: "hq", group: "Ignition 2026", name: "SoCal", note: "Fri 11/6 – Sat 11/7", url: "" },
-        { kind: "network", name: "Events HQ · Network", note: "Every Ignition in one place, one city at a time. View only, open to everyone at Acts2.", url: "network.html" }
+        { kind: "network", name: "Events HQ · Network", note: "Every Ignition in one place, one city at a time. For city leads and the people Jon adds.", url: "network.html" }
       ]
     }
   ]
