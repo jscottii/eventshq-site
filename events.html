@@ -112,14 +112,14 @@
       '<div class="t-act"><a class="btn sm primary" href="' + esc(view(a)) + '">View</a>' +
       (a.url ? '<a class="btn sm" href="' + esc(wrap(ws(a.url), a.name + " HQ")) + '">Edit in HQ</a>' : "") +
       (a.crews ? '<a class="btn sm" href="' + esc(wrap(ws(a.crews), a.name + " volunteer guide")) + '">Volunteer guide</a>' : "") +
-      (a.url ? '<a class="ask" href="network.html?view=request&amp;region=' + encodeURIComponent(a.name) + '">Ask to edit</a>' : "") + '</div></article>';
+      (a.url ? '<a class="ask" href="network.html?view=request&amp;region=' + encodeURIComponent(a.name) + '">Ask for access</a>' : "") + '</div></article>';
   };
   var planHtml = plan ? '<section><span class="step-tag">1 · Plan</span><article class="plan"><div class="t-top"></div><div class="t-body"><h3>' + esc(plan.name) + '</h3><p>' + esc(plan.note || "") + '</p>' +
       '<div class="types"><span>League</span><span>Tournament</span><span>Tournament day</span><span>Multi-day</span></div></div>' +
       '<div class="t-act"><a class="btn sm primary" href="' + esc(wrap(ws(plan.url), plan.name)) + '">Open Planning</a></div></article></section>' : "";
   var hqHtml = '<section><span class="step-tag">' + (plan ? "2 · " : "") + 'Run each event</span>' + (groups.length ? groups.map(function(g){
       return '<div class="l-group"><span class="mono">' + esc(g) + '</span><div class="tiles">' + by[g].map(tile).join("") + '</div></div>';
-    }).join("") + '<p class="ask-line">Viewing is for people Jon has added. To make changes in a city\'s HQ, <a href="network.html?view=request">ask to edit</a>. Jon and that city\'s leads get the request.</p>' : '<p class="l-empty">No event dashboards yet. Plan an event first, and its HQ shows up here.</p>') + '</section>';
+    }).join("") + '<p class="ask-line">Each city is shared with the people Jon adds. Need to view or edit one? <a href="network.html?view=request">Ask for access</a>, and Jon and that city\'s leads get the request. Admins: <a href="network.html?view=access">manage access</a>.</p>' : '<p class="l-empty">No event dashboards yet. Plan an event first, and its HQ shows up here.</p>') + '</section>';
 
   $("body").innerHTML = (plan ? '<div class="flow">' + planHtml + '<span class="arrow" aria-hidden="true">&rarr;</span>' + hqHtml + '</div>' : '<div style="margin-top:40px">' + hqHtml + '</div>') +
     (net ? '<div class="net"><div><h3>' + esc(net.name) + '</h3><p>' + esc(net.note || "") + '</p></div><a class="btn" href="' + esc(net.url) + '">Open the network view</a></div>' : "");
