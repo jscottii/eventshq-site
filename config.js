@@ -57,7 +57,7 @@ window.EHQ = {
 window.EHQ.session = {
   get: function(){ try { return JSON.parse(sessionStorage.getItem("ehq.session") || "null"); } catch(e){ return null; } },
   set: function(v){ try { sessionStorage.setItem("ehq.session", JSON.stringify(v)); } catch(e){} },
-  clear: function(){ try { sessionStorage.removeItem("ehq.session"); sessionStorage.removeItem("ehq.idt"); } catch(e){} }
+  clear: function(){ try { sessionStorage.removeItem("ehq.session"); sessionStorage.removeItem("ehq.idt"); sessionStorage.removeItem("ehq.me"); } catch(e){} }
 };
 window.EHQ.findOrg = function(email, hd){
   email = String(email || "").toLowerCase();
