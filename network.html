@@ -17,6 +17,7 @@ window.NET = {
   contact: "jonathan.scott@acts2.network"
 };
 </script>
+<script src="menu.js"></script>
 <style>
 :root{--ink:#11152a;--paper:#f1f0ec;--white:#fff;--ember:#ff5a1f;--flare:#ffb020;--muted:#4a5065;--grid:rgba(17,21,42,.06);
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--hard:4px 4px 0 var(--ink)}
@@ -52,7 +53,7 @@ main{flex:1 1 auto;display:flex;min-height:0}
 <header class="top">
   <a class="logo" href="./" aria-label="EventsHQ home">EVENTS<em>HQ</em></a>
   <span class="mono tagline">Network</span>
-  <div class="who" id="who" hidden><span class="mono" id="email"></span><button class="btn" type="button" id="out">Sign out</button></div>
+  <div class="who" id="who" hidden></div>
 </header>
 <main id="main">
   <section class="gate" id="gate" hidden>
@@ -95,7 +96,8 @@ main{flex:1 1 auto;display:flex;min-height:0}
     var u = get(KEY), t = token();
     if (!t && !(u && u.email)){ location.replace("signin.html?next=" + encodeURIComponent("network.html" + location.search)); return; }   /* never signed in this tab: the sign-in page checks them first */
     if (!t){ showGate("Your sign-in ran out. Sign in again."); return; }
-    $("who").hidden = false; $("email").textContent = (u && u.email) || "";
+    $("who").hidden = false;
+    window.EHQMenu.mount($("who"), { user: u || {}, token: t, signOut: signOut });
     open({ idt: t, region: qs.get("region") || "", view: qs.get("view") || "" });
   }
   function showGate(msg){
@@ -134,7 +136,7 @@ main{flex:1 1 auto;display:flex;min-height:0}
     };
     document.head.appendChild(s);
   }
-  $("out").onclick = function(){ del(KEY); del(TKEY); try { google.accounts.id.disableAutoSelect(); } catch(e){} location.href = "./"; };
+  function signOut(){ del(KEY); del(TKEY); del("ehq.me"); try { google.accounts.id.disableAutoSelect(); } catch(e){} location.href = "./"; }
   start();
 })();
 </script>

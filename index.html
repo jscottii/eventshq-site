@@ -14,6 +14,7 @@
 
 <link rel="stylesheet" href="site.css">
 <script src="config.js"></script>
+<script src="menu.js"></script>
 <style>
 /* homepage only */
 .chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:stretch}
@@ -51,8 +52,17 @@
       <a href="#data">Your data</a>
     </nav>
     <a class="btn sm dark" href="signin.html" id="topSignIn">Sign in</a>
+    <div id="userMenu" hidden></div>
   </div>
 </header>
+<script>
+/* signed in this tab: your name (with its menu) takes the place of Sign in */
+(function(){ var u = window.EHQ.session.get(); if (!u || !u.email) return;
+  var idt = null; try { idt = JSON.parse(sessionStorage.getItem("ehq.idt") || "null"); } catch(e){}
+  document.getElementById("topSignIn").hidden = true; var m = document.getElementById("userMenu"); m.hidden = false;
+  window.EHQMenu.mount(m, { user: u, token: idt && idt.t && (!idt.exp || idt.exp * 1000 > Date.now()) ? idt.t : "",
+    signOut: function(){ window.EHQ.session.clear(); location.replace("./"); } }); })();
+</script>
 
 <main id="home">
   <section class="hero">
