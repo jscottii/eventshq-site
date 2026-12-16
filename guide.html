@@ -7,7 +7,7 @@
 /* eventshq.online: the guide without Apps Script. Loads the city's cleaned guide from Supabase before the guide's own
    script runs (it reads window.__CFG as it starts), then answers its three server calls. */
 (function(){
-  var SB="".replace(/\/+$/,''),AK="";
+  var SB="https://njvivkrfugscsmzyidvm.supabase.co".replace(/\/+$/,''),AK="sb_publishable_BirkfWUnyoefCaVBZnqVCw_5G63X3Q8";
   var P=new URLSearchParams(location.search),C=(P.get('c')||'').toLowerCase(),K=P.get('k')||'',D=null,ERR='';
   function rpc(fn,body,sync,cb){var x=new XMLHttpRequest();x.open('POST',SB+'/rest/v1/rpc/'+fn,!sync);x.setRequestHeader('apikey',AK);x.setRequestHeader('Authorization','Bearer '+AK);x.setRequestHeader('Content-Type','application/json');
     if(!sync)x.onload=function(){cb&&cb(x.status<300?JSON.parse(x.responseText||'null'):null,x.status)};x.onerror=function(){cb&&cb(null,0)};x.send(JSON.stringify(body));
