@@ -42,7 +42,7 @@ main{flex:1 1 auto;display:flex;min-height:0}
 <header class="top">
   <a class="logo" href="./" aria-label="EventsHQ home">EVENTS<em>HQ</em></a>
   <span class="mono name" id="name"></span>
-  <div class="acts"><a class="btn" id="newtab" href="#" target="_blank" rel="noopener">New tab</a><a class="btn" href="events.html">All apps</a></div>
+  <div class="acts"><button class="btn" id="full" type="button" hidden title="Fill the whole screen with this app (Esc to leave)"><span aria-hidden="true">&#x26F6;</span> <span id="fullTx">Full screen</span></button><a class="btn" href="events.html">All apps</a></div>
 </header>
 <div class="tip" id="tip" hidden>Seeing a Google sign-in or "can't open" message below? <a id="tipLink" href="#" target="_blank" rel="noopener">Open it in a new tab</a> once to sign in or approve it. After that it opens here.</div>
 <main id="main">
@@ -60,11 +60,24 @@ main{flex:1 1 auto;display:flex;min-height:0}
   /* only Apps Script web apps (an event's HQ, a volunteer guide, Planning, the network view) */
   var ok = /^https:\/\/script\.google\.com\/(a\/macros\/[a-z0-9.-]+\/s|macros\/s)\/[A-Za-z0-9_-]+\/(exec|dev)(\?[^#]*)?$/.test(u);
   $("name").textContent = t; document.title = t + " · EventsHQ";
-  if (!ok){ $("gate").hidden = false; $("newtab").hidden = true; return; }
-  $("newtab").href = u; $("tipLink").href = u;
+  if (!ok){ $("gate").hidden = false; return; }
+  $("tipLink").href = u;
   var f = document.createElement("iframe");
-  f.id = "frame"; f.title = t; f.src = u; f.setAttribute("allow", "clipboard-write; fullscreen");
+  /* aria-label, not title: a title shows as a hover flag over the app */
+  f.id = "frame"; f.setAttribute("aria-label", t); f.src = u; f.setAttribute("allow", "clipboard-write; fullscreen");
   $("main").appendChild(f);
+  /* View in full screen: the app fills the screen, Esc (or the button) brings the bar back */
+  var main = $("main"), can = !!(main.requestFullscreen || main.webkitRequestFullscreen);
+  var inFull = function(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); };
+  if (can){
+    $("full").hidden = false;
+    $("full").onclick = function(){
+      if (inFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else (main.requestFullscreen || main.webkitRequestFullscreen).call(main);
+    };
+    var sync = function(){ $("fullTx").textContent = inFull() ? "Exit full screen" : "Full screen"; };
+    document.addEventListener("fullscreenchange", sync); document.addEventListener("webkitfullscreenchange", sync);
+  }
   /* the first time someone opens an app that runs as them, Google asks them to approve it, and that screen won't
      show inside another site: after a moment, offer the new-tab way in (it stays out of the way once it's approved) */
   try { if (!localStorage.getItem("ehq.seen." + u)) { $("tip").hidden = false; localStorage.setItem("ehq.seen." + u, "1"); } } catch(e){ $("tip").hidden = false; }
