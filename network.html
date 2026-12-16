@@ -118,7 +118,7 @@ main{flex:1 1 auto;display:flex;min-height:0}
   function onCredential(resp){
     try {
       var p = decodeJwt(resp.credential);
-      put(KEY, { email: p.email, hd: p.hd || "", name: p.name || "", picture: p.picture || "" });
+      put(KEY, { email: p.email, hd: p.hd || "", name: p.name || "", first: p.given_name || "", last: p.family_name || "", picture: p.picture || "" });
       put(TKEY, { t: resp.credential, exp: p.exp });
       start();
     } catch(e){ $("gateMsg").textContent = "Sign-in didn't work. Please try again."; }
