@@ -88,7 +88,7 @@ main{flex:1 1 auto;display:flex;min-height:0}
     Object.keys(q).forEach(function(k){ if (q[k]) u.searchParams.set(k, q[k]); });
     u.searchParams.set("parent", location.origin);
     var f = $("frame");
-    if (!f){ f = document.createElement("iframe"); f.id = "frame"; f.title = "Events HQ · Network"; f.setAttribute("allow", "clipboard-write"); $("main").appendChild(f); f.addEventListener("load", function(){ $("loading").hidden = true; }); }
+    if (!f){ f = document.createElement("iframe"); f.id = "frame"; f.setAttribute("aria-label", "Events HQ · Network"); f.setAttribute("allow", "clipboard-write"); $("main").appendChild(f); f.addEventListener("load", function(){ $("loading").hidden = true; }); }
     $("gate").hidden = true; $("loading").hidden = false;
     f.src = u.toString();
   }
