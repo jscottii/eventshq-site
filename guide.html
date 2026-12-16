@@ -28,7 +28,7 @@
   if(ERR)document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<main style="max-width:520px;margin:12vh auto;padding:24px;font:17px/1.5 Public Sans,system-ui,sans-serif;color:#11152a"><p style="font:900 34px/1 Big Shoulders Display,Impact,sans-serif;margin:0 0 14px">EVENTS<span style="color:#ff5a1f">CREWS</span></p><p style="margin:0">'+ERR+'</p></main>'});
 })();
 </script>
-<title>Events Crews · Ignition NorCal 2026</title>
+<title>Events Crews · Volunteer guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -206,7 +206,7 @@ footer{padding-bottom:64px;color:var(--muted);font-size:13px}
 <div class="wrap">
 <header>
   <div class="g-brand" aria-label="Events Crews"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#FF5A1F"/><g fill="#fff"><circle cx="38" cy="40" r="9"/><circle cx="60" cy="40" r="9"/><circle cx="38" cy="64" r="9"/><circle cx="60" cy="64" r="9"/><circle cx="82" cy="64" r="9"/><circle cx="38" cy="88" r="9"/><circle cx="60" cy="88" r="9"/><circle cx="82" cy="88" r="9"/></g><circle cx="82" cy="40" r="9" fill="#11152A"/></svg><b>EVENTS<em>CREWS</em></b></div>
-  <div class="eyebrow">Ignition NorCal 2026 · Volunteer guide</div>
+  <div class="eyebrow">Events Crews · Volunteer guide</div>
   <h1>Find your <span>crew</span></h1>
   <div class="meta"><span>Fri 10/23 · 6–10pm</span><span>Sat 10/24 · 10am–9pm</span><span>HB campus</span><span>Questions: Jon &amp; Kim Scott</span></div>
   <div class="updated"><span><span id="asof">Updated …</span></span><button class="refresh" id="refreshBtn" type="button" onclick=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Refresh</button><button class="refresh" id="themeBtn" type="button" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="themeTxt">Auto</span></button></div>
@@ -254,7 +254,7 @@ footer{padding-bottom:64px;color:var(--muted);font-size:13px}
 <script>
 /* Region config from the Apps Script server (Region.gs). Absent = NorCal, whose values are built in below. */
 const GCFG=window.__CFG||null;
-const GEV=(GCFG&&GCFG.event)||"Ignition NorCal 2026",GCONTACT=(GCFG&&GCFG.contact)||(GCFG?"your crew lead":"your crew lead"),GCONTACT_OR=(GCFG&&GCFG.contact)||(GCFG?"your crew lead":"Jon or Kim Scott");
+const GEV=(GCFG&&GCFG.event)||"Events Crews",GCONTACT=(GCFG&&GCFG.contact)||(GCFG?"your crew lead":"your crew lead"),GCONTACT_OR=(GCFG&&GCFG.contact)||(GCFG?"your crew lead":"Jon or Kim Scott");
 const GDAY=GCFG&&GCFG.days?Object.fromEntries(GCFG.days.map(d=>[d.key,d.label])):{Fri:"Fri 10/23",Sat:"Sat 10/24"};
 const GDAYLONG=Object.fromEntries(Object.entries(GDAY).map(([k,l])=>[k,l.replace(/^Fri\b/,"Friday").replace(/^Sat\b/,"Saturday").replace(/^Sun\b/,"Sunday")]));
 if(GCFG){try{const pl=document.getElementById("placesNC");if(pl)pl.remove();const wi=document.getElementById("who");if(wi)wi.placeholder="Type your first and last name";document.title="Events Crews \u00b7 "+GEV;const e=document.querySelector(".eyebrow");if(e)e.textContent=GEV+" \u00b7 Volunteer guide";
