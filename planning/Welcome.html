@@ -1,0 +1,140 @@
+<style>
+/* ---- Welcome walkthrough (first sign-in) ---- */
+html.wk-on{background:radial-gradient(120% 90% at 70% 10%,#6b4a24 0%,#2a1c10 38%,#0b0806 75%) fixed;overflow-x:hidden}
+html.wk-on body{position:relative;z-index:1;background:var(--paper,#f3f4f8)}
+html.wk-on header.bar{z-index:auto!important}
+html.wk-tilt body{transform-origin:50% var(--wk-oy,50vh);transform:perspective(1800px) rotateX(6deg) rotateY(-8deg) rotateZ(.6deg) scale(.88);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,190,120,.35);border-radius:14px;overflow:hidden}
+html.wk-on body:not(.x){transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+html.wk-fall body{transform:perspective(1800px) rotateX(16deg) rotateY(-14deg) scale(.3)!important;opacity:.06}
+#wkDust{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wk-lift{position:relative}
+#wkRing{position:absolute;z-index:9000;pointer-events:none;border-radius:8px;transition:left .35s,top .35s,width .35s,height .35s;
+  box-shadow:0 0 0 3px #ffb020,0 0 0 7px rgba(255,176,32,.22),0 0 46px 12px rgba(255,170,70,.55),0 0 0 300vmax rgba(10,7,4,.6)}
+@media (prefers-reduced-motion:reduce){#wkRing{transition:none}}
+.wk-card{position:fixed;left:24px;bottom:24px;z-index:10050;width:min(380px,calc(100vw - 48px));background:#16120e;color:#f6efe6;border:1px solid rgba(255,190,120,.35);
+  border-radius:14px;padding:18px 20px 12px;box-shadow:0 20px 60px rgba(0,0,0,.55);font:15px/1.45 "Public Sans",system-ui,sans-serif;animation:wkIn .45s cubic-bezier(.2,.8,.2,1)}
+.wk-card .wk-n{font:600 12px/1 "IBM Plex Mono",monospace;color:#c9b8a3;margin-bottom:10px}
+.wk-card h3{margin:0 0 6px;font:800 24px/1.2 "Public Sans",system-ui,sans-serif;letter-spacing:-.01em;color:#fff}
+.wk-card p{margin:0 0 12px;color:#d9ccbc}
+.wk-k{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .3em;margin:0 .1em;border-radius:6px;background:#fff;color:#11152a;font:700 .8em/1 "IBM Plex Mono",monospace;box-shadow:0 3px 0 #b9b2a8;vertical-align:.1em}
+.wk-acts{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+.wk-acts button{background:none;border:0;color:#f0e4d4;font:600 13.5px/1 inherit;cursor:pointer;padding:4px 0}
+.wk-acts button:last-child{color:#a8998a}
+.wk-acts button:hover{color:#ffb020}
+.wk-keys{position:fixed;left:calc(min(380px,100vw - 48px) + 48px);bottom:34px;z-index:10050;display:flex;gap:12px;pointer-events:none}
+.wk-big{display:grid;place-items:center;width:72px;height:72px;border-radius:12px;background:linear-gradient(#fff,#eee8df);color:#11152a;font:600 30px/1 "IBM Plex Mono",monospace;
+  box-shadow:0 7px 0 #b9b2a8,0 18px 30px rgba(0,0,0,.45);animation:wkPress 1.8s ease-in-out infinite}
+@keyframes wkPress{0%,55%,100%{transform:translateY(0);box-shadow:0 7px 0 #b9b2a8,0 18px 30px rgba(0,0,0,.45)}65%,75%{transform:translateY(6px);box-shadow:0 1px 0 #b9b2a8,0 8px 16px rgba(0,0,0,.35)}}
+@keyframes wkIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wk-pop{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:10060;width:min(560px,calc(100vw - 32px));animation:wkDrop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes wkDrop{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+.wk-pop-in{background:#16120e;color:#f6efe6;border:1px solid rgba(255,190,120,.35);border-radius:16px;padding:18px 20px;box-shadow:0 24px 70px rgba(0,0,0,.5);font:15px/1.45 "Public Sans",system-ui,sans-serif;display:grid;gap:12px}
+.wk-pop-ok .wk-pop-in{text-align:center}.wk-pop-ok b{font-size:20px}
+.wk-pop small{color:#c9b8a3;font-size:13px}
+.wk-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wk-opt{display:inline-flex;align-items:center;gap:8px;background:#221b14;color:#f6efe6;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 11px;font:600 14px/1 inherit;cursor:pointer}
+.wk-opt[aria-pressed=true]{border-color:#ffb020;box-shadow:0 0 0 2px rgba(255,176,32,.35)}
+.wk-sw{width:22px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,.3)}.wk-sw-light{background:#f3f4f8}.wk-sw-dark{background:#0e1120}.wk-sw-auto{background:linear-gradient(135deg,#f3f4f8 50%,#0e1120 50%)}
+.wk-rec{font:600 10.5px/1 "IBM Plex Mono",monospace;background:#ffb020;color:#11152a;border-radius:5px;padding:3px 5px}
+.wk-go{margin-left:auto;background:#fff;color:#11152a;border:0;border-radius:10px;padding:9px 14px;font:800 14px/1 inherit;cursor:pointer}
+.wk-go:hover{background:#ffb020}
+.wk-fin{position:fixed;inset:0;z-index:10070;display:grid;place-items:center;pointer-events:none;background:radial-gradient(40% 35% at 50% 50%,rgba(255,170,80,.45),rgba(60,36,14,.35) 45%,#050403 75%);animation:wkFade .9s ease both}
+.wk-fin-in{display:grid;justify-items:center;gap:14px;color:#fff;text-align:center;animation:wkRise 1.1s .3s cubic-bezier(.2,.8,.2,1) both}
+.wk-fin svg{width:92px;height:92px;filter:drop-shadow(0 0 30px rgba(255,150,60,.7))}
+.wk-fin b{font:900 64px/1 "Big Shoulders Display","Arial Narrow",Impact,sans-serif;letter-spacing:.01em}.wk-fin b em{font-style:normal;color:#ff7a3c}
+.wk-fin span{font:500 18px/1 "Public Sans",system-ui,sans-serif;color:#e9dccb}
+.wk-fin-out{animation:wkFadeOut .8s ease forwards}
+@keyframes wkFade{from{opacity:0}to{opacity:1}}@keyframes wkFadeOut{to{opacity:0}}@keyframes wkRise{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@media (max-width:640px){.wk-keys{display:none}.wk-card{left:12px;right:12px;bottom:12px;width:auto}html.wk-tilt body{transform:perspective(1400px) rotateX(5deg) scale(.93)}.wk-fin b{font-size:46px}}
+@media (prefers-reduced-motion:reduce){.wk-card,.wk-pop,.wk-big,.wk-fin,.wk-fin-in{animation:none!important}html.wk-tilt body{transform:none}}
+</style>
+<script>
+/* Welcome: a short first-visit walkthrough of the Planning home page, the same one Events HQ has. Planning tilts back
+   under a warm light, each step lifts one part while the rest dims, and the step finishes when you do it (press / ,
+   point at a card, ...). Once per browser; "Replay the welcome" sits under the home page's search. Esc stops it.
+   Only on the home page; never in an event, the screen view or the demo. Also: / jumps to the search box any time. */
+(function () {
+  var KEY = 'plan-welcome:1', W = { on: false, i: 0, steps: [], cleanup: [], t: null };
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var calm = function () { return matchMedia('(prefers-reduced-motion:reduce)').matches; };
+  var touch = function () { return matchMedia('(hover:none)').matches; };
+  var vis = function (el) { if (!el) return null; var r = el.getBoundingClientRect(); return el.offsetParent && r.width > 0 && r.height > 0 ? el : null; };
+  var hover = function (sel) { return function (el, done) { var f = function (e) { if (e.target.closest && e.target.closest(sel)) setTimeout(done, 500); };
+    document.addEventListener('mouseover', f, true); return function () { document.removeEventListener('mouseover', f, true); }; }; };
+  var key = function (t) { return '<kbd class="wk-k">' + esc(t) + '</kbd>'; };
+  var STEPS = [
+    { t: function () { return vis($('#homeQ')); }, keys: ['/'], h: 'Press ' + key('/') + ' to find an event.', ht: 'Tap the search box to find an event.',
+      b: 'Type a name, a region or a group: Berkeley AYM, NorCal, Winter Fall.',
+      on: function (el, done) { var f = function (e) { if (e.target === el) done(); }; document.addEventListener('focusin', f); return function () { document.removeEventListener('focusin', f); }; } },
+    { t: function () { return vis($('.typegrid')); }, keys: [], h: 'Point at a kind of event.', ht: 'These start a new event.', next: true,
+      b: 'Each one sets up its own plan: a league, a tournament, a tournament day, or a multi-day event like Ignition.', on: hover('.typecard') },
+    { t: function () { return vis($('[data-act=tryDemo]')); }, keys: [], h: 'Point at Try the demo.', ht: 'Try the demo is yours to break.', next: true,
+      b: 'A made-up tournament day, just for you. Press every button: nothing reaches a real event and nobody else sees it.', on: hover('[data-act=tryDemo]') },
+    { t: function () { return vis($('.evcard')); }, keys: [], h: 'Point at an event to open it.', ht: 'Your events live here.', next: true,
+      b: 'Filed by region, then group. Upcoming, Past or All, and the search finds the rest.', on: hover('.evcard') },
+    { t: function () { return vis($('[data-act=tourDemo]')); }, keys: [], h: 'How it works has the rest.', ht: 'How it works has the rest.', next: true,
+      b: 'A card for every page: what it does, what happens behind the scenes, and something to try.', on: hover('[data-act=tourDemo]') }
+  ];
+  function el(id, cls, html) { var e = document.getElementById(id); if (!e) { e = document.createElement('div'); e.id = id; document.documentElement.appendChild(e); }
+    if (cls != null) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function rm(id) { var e = document.getElementById(id); if (e) e.remove(); }
+  function home() { return !BOOT.event && !BOOT.view && !!$('.typegrid'); }
+  function maybe(force) { if (W.on || !home()) return; var seen = null; try { seen = localStorage.getItem(KEY); } catch (e) {}
+    if (!force && (seen || navigator.webdriver)) return; W.on = true; intro(); }
+  function intro() {
+    el('wkTheme', 'wk-pop', '<div class="wk-pop-in" role="dialog" aria-label="Welcome"><b>Welcome to Planning. Here’s the short version.</b>' +
+      '<div class="wk-opts"><span style="color:#d9ccbc">Five things, about a minute. You do each one yourself.</span><button type="button" class="wk-go" data-pwgo="1">Show me →</button></div>' +
+      '<small>Or <button type="button" data-pwquit="1" style="background:none;border:0;color:#ffb020;font:inherit;cursor:pointer;padding:0;text-decoration:underline">skip it</button>. You can replay it from the home page.</small></div>');
+  }
+  var origin = function () { document.body.style.setProperty('--wk-oy', Math.round(window.scrollY + innerHeight / 2) + 'px'); };
+  function start() { rm('wkTheme'); W.steps = STEPS.slice(); W.i = 0; origin(); window.addEventListener('scroll', origin, { passive: true });
+    document.documentElement.classList.add('wk-on'); if (!calm()) { document.documentElement.classList.add('wk-tilt'); dust(true); } show(); }
+  function pos(e) { var x = 0, y = 0, n = e; while (n && n !== document.body) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    for (var a = e.parentElement; a && a !== document.body; a = a.parentElement) { x -= a.scrollLeft; y -= a.scrollTop; } return { x: x, y: y, w: e.offsetWidth, h: e.offsetHeight }; }
+  function ring(e) { var r = document.getElementById('wkRing'); if (!e) { if (r) r.remove(); return; }
+    if (!r) { r = document.createElement('div'); r.id = 'wkRing'; r.setAttribute('aria-hidden', 'true'); document.body.appendChild(r); }
+    var p = pos(e), pad = 6; r.style.left = p.x - pad + 'px'; r.style.top = p.y - pad + 'px'; r.style.width = p.w + pad * 2 + 'px'; r.style.height = p.h + pad * 2 + 'px'; }
+  function clear() { W.cleanup.forEach(function (f) { try { f(); } catch (e) {} }); W.cleanup = []; ring(null); clearTimeout(W.t); }
+  function show(tries) { clear(); var s = W.steps[W.i]; if (!s) { end(true); return; }
+    var e = s.t(); if (!e) { if ((tries || 0) < 4) { W.t = setTimeout(function () { show((tries || 0) + 1); }, 300); return; } W.steps.splice(W.i, 1); show(); return; }
+    e.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
+    var T = touch(), n = W.steps.length;
+    el('wkCard', 'wk-card', '<div class="wk-n">' + (W.i + 1) + ' of ' + n + '</div><h3>' + (T ? esc(s.ht) : s.h) + '</h3><p>' + esc(s.b) + '</p>' +
+      '<div class="wk-acts">' + (T && s.next ? '<button type="button" data-pwnext="1">Next →</button>' : '<button type="button" data-pwnext="1">Skip this step</button>') +
+      '<button type="button" data-pwquit="1">Skip the walkthrough</button></div>');
+    if (!T && s.keys.length) el('wkKeys', 'wk-keys', s.keys.map(function (k) { return '<kbd class="wk-big">' + esc(k) + '</kbd>'; }).join('')); else rm('wkKeys');
+    var raf = 0, place = function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { var x = s.t(); if (x) ring(x); }); };
+    window.addEventListener('scroll', place, true); window.addEventListener('resize', place); var iv = setInterval(place, 600); place();
+    W.cleanup.push(function () { window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place); clearInterval(iv); cancelAnimationFrame(raf); });
+    W.cleanup.push(s.on(e, function () { if (!W.on) return; W.i++; show(); })); }
+  function first() { try { var m = (BOOT.who || '').split('@')[0].split(/[._-]/)[0]; return m ? m.charAt(0).toUpperCase() + m.slice(1) : ''; } catch (e) { return ''; } }
+  function end(finished) { clear(); rm('wkCard'); rm('wkKeys'); rm('wkTheme'); try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    var out = function () { window.removeEventListener('scroll', origin); document.documentElement.classList.remove('wk-on', 'wk-tilt', 'wk-fall'); dust(false); rm('wkFin'); W.on = false; };
+    origin(); if (!finished || calm()) { out(); return; }
+    document.documentElement.classList.add('wk-fall');
+    var logo = (document.querySelector('header.bar .brand svg') || {}).outerHTML || '';
+    el('wkFin', 'wk-fin', '<div class="wk-fin-in">' + logo + '<b>EVENTS<em>HQ</em></b><span>Planning. Welcome aboard' + (first() ? ', ' + esc(first()) : '') + '.</span></div>');
+    setTimeout(function () { var f = document.getElementById('wkFin'); if (f) f.classList.add('wk-fin-out'); document.documentElement.classList.remove('wk-fall', 'wk-tilt'); }, 2600);
+    setTimeout(out, 3400); }
+  function dust(on) { var c = document.getElementById('wkDust'); if (!on) { if (c) { cancelAnimationFrame(+c.dataset.raf || 0); c.remove(); } return; } if (c) return;
+    c = document.createElement('canvas'); c.id = 'wkDust'; c.setAttribute('aria-hidden', 'true'); document.documentElement.insertBefore(c, document.body);
+    var x = c.getContext('2d'), P = []; for (var i = 0; i < 70; i++) P.push({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.8, v: .00012 + Math.random() * .00035, a: .15 + Math.random() * .5, w: Math.random() * 6.28 });
+    var draw = function () { if (!c.isConnected) return; var Wd = c.width = innerWidth, H = c.height = innerHeight; x.clearRect(0, 0, Wd, H);
+      P.forEach(function (p) { p.y -= p.v; p.w += .01; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); } x.globalAlpha = p.a * (.6 + .4 * Math.sin(p.w)); x.fillStyle = '#ffd9a0'; x.beginPath(); x.arc((p.x + Math.sin(p.w) * .004) * Wd, p.y * H, p.r, 0, 6.283); x.fill(); });
+      c.dataset.raf = requestAnimationFrame(draw); }; draw(); }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pwgo],[data-pwnext],[data-pwquit],[data-pwreplay]'); if (!b) return;
+    if (b.dataset.pwgo) start(); else if (b.dataset.pwnext) { W.i++; show(); } else if (b.dataset.pwquit) end(false); else if (b.dataset.pwreplay) maybe(true); });
+  document.addEventListener('keydown', function (e) {
+    if (W.on && e.key === 'Escape') { e.preventDefault(); end(false); return; }
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return; var t = e.target, tag = (t && t.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag) || (t && t.isContentEditable)) return;
+    var s = [].filter.call(document.querySelectorAll('#view input[type=search]'), function (x) { return x.offsetParent; })[0]; if (s) { e.preventDefault(); s.focus(); } });
+  /* start once the home page is drawn; add "Replay the welcome" under its search */
+  var mo = new MutationObserver(function () {
+    var q = $('#homeQ'); if (q && !$('[data-pwreplay]')) { var a = document.createElement('button'); a.type = 'button'; a.className = 'btn small'; a.dataset.pwreplay = '1'; a.textContent = 'Replay the welcome'; a.style.marginLeft = '8px'; q.insertAdjacentElement('afterend', a); }
+    if (!W.on && home()) setTimeout(function () { maybe(false); }, 700); });
+  mo.observe(document.getElementById('view'), { childList: true, subtree: true });
+  window.PlanWelcome = { start: function () { maybe(true); } };
+})();
+</script>
