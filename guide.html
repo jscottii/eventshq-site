@@ -4,31 +4,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <script>
-/* eventshq.online: the guide without Apps Script. Loads the city's cleaned guide from Supabase before the guide's own
-   script runs (it reads window.__CFG as it starts), then answers its three server calls. */
+/* eventshq.online: the guide without Apps Script. Before the guide's own script runs (it reads window.__CFG as it
+   starts), this loads the city's cleaned guide from Supabase, either with Google sign-in (guide.html?c=<city>) or with
+   the backup secret link (guide.html?c=<city>&k=<view key>), then answers the guide's three server calls.
+   Signing in uses Supabase Auth's Google provider; the tokens come back in the address and are kept in this browser. */
 (function(){
-  var SB="https://njvivkrfugscsmzyidvm.supabase.co".replace(/\/+$/,''),AK="sb_publishable_BirkfWUnyoefCaVBZnqVCw_5G63X3Q8";
-  var P=new URLSearchParams(location.search),C=(P.get('c')||'').toLowerCase(),K=P.get('k')||'',D=null,ERR='';
-  function rpc(fn,body,sync,cb){var x=new XMLHttpRequest();x.open('POST',SB+'/rest/v1/rpc/'+fn,!sync);x.setRequestHeader('apikey',AK);x.setRequestHeader('Authorization','Bearer '+AK);x.setRequestHeader('Content-Type','application/json');
-    if(!sync)x.onload=function(){cb&&cb(x.status<300?JSON.parse(x.responseText||'null'):null,x.status)};x.onerror=function(){cb&&cb(null,0)};x.send(JSON.stringify(body));
-    if(sync)return x.status<300?JSON.parse(x.responseText||'null'):(function(){throw new Error('HTTP '+x.status)})()}
-  if(!SB||!AK)ERR='The public guide is not set up yet.';else if(!C||!K)ERR='This link is missing part of its address. Ask your crew lead for the guide link.';
-  else{try{var r=rpc('guide_get',{p_city:C,p_key:K},true);if(r&&r.data){D=r.data;window.__CFG=D.cfg||null;window.__GUIDE_AT=r.at}else ERR='This guide link is old or isn\u2019t right. Ask your crew lead for the current one.'}
-    catch(e){ERR='The guide couldn\u2019t load. Check your connection and reload.'}}
-  if(D&&D.event)document.title='Events Crews \u00b7 '+D.event;
+  var SB="https://njvivkrfugscsmzyidvm.supabase.co".replace(/[/]+$/,''),AK="sb_publishable_BirkfWUnyoefCaVBZnqVCw_5G63X3Q8",SK='ehq-guide-auth';
+  var P=new URLSearchParams(location.search),C=(P.get('c')||'').toLowerCase(),K=P.get('k')||'',D=null,GATE=null,TOK='',ME=null;
+  var NOLOAD='The guide couldn’t load. Check your connection and reload.';
+  function store(s){try{if(s)localStorage.setItem(SK,JSON.stringify(s));else localStorage.removeItem(SK)}catch(e){}}
+  function load(){try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}}
+  function xhr(method,url,body,sync,tok,cb){var x=new XMLHttpRequest();x.open(method,url,!sync);x.setRequestHeader('apikey',AK);x.setRequestHeader('Authorization','Bearer '+(tok||AK));x.setRequestHeader('Content-Type','application/json');
+    var val=function(){try{return JSON.parse(x.responseText||'null')}catch(e){return null}};
+    if(!sync){x.onload=function(){cb&&cb(x.status<300?val():null,x.status)};x.onerror=function(){cb&&cb(null,0)}}
+    x.send(body==null?null:JSON.stringify(body));
+    if(sync){if(x.status>=300||x.status===0){var er=new Error('HTTP '+x.status);er.status=x.status;throw er}return val()}}
+  function rpc(fn,body,sync,cb,tok){return xhr('POST',SB+'/rest/v1/rpc/'+fn,body,sync,tok,cb)}
+  /* back from Google: the tokens are in the part of the address after # */
+  var H=new URLSearchParams(location.hash.slice(1)),clean=location.pathname+location.search;
+  if(H.get('access_token')){store({access_token:H.get('access_token'),refresh_token:H.get('refresh_token')||'',expires_at:Math.floor(Date.now()/1000)+Number(H.get('expires_in')||3600)});history.replaceState(null,'',clean)}
+  else if(H.get('error_description')){GATE={mode:'signin',msg:'Google sign-in didn’t finish: '+H.get('error_description').split('+').join(' ')};history.replaceState(null,'',clean)}
+  function session(){var s=load();if(!s||!s.access_token)return null;
+    if((s.expires_at||0)*1000<Date.now()+60000){if(!s.refresh_token){store(null);return null}
+      try{var r=xhr('POST',SB+'/auth/v1/token?grant_type=refresh_token',{refresh_token:s.refresh_token},true);s={access_token:r.access_token,refresh_token:r.refresh_token,expires_at:r.expires_at||Math.floor(Date.now()/1000)+(r.expires_in||3600)};store(s)}catch(e){store(null);return null}}
+    return s}
+  function signIn(other){location.href=SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname+'?c='+encodeURIComponent(C))+(other?'&prompt=select_account':'')}
+  function signOut(other){var s=load();if(s)xhr('POST',SB+'/auth/v1/logout',{},false,s.access_token,function(){});store(null);if(other)signIn(true);else location.replace(clean)}
+  if(!SB||!AK)GATE={mode:'note',msg:'The public guide is not set up yet.'};
+  else if(!C)GATE={mode:'note',msg:'This link is missing part of its address. Ask your crew lead for the guide link.'};
+  else if(K){try{var r=rpc('guide_get',{p_city:C,p_key:K},true);if(r&&r.data){D=r.data;window.__GUIDE_AT=r.at}else GATE={mode:'note',msg:'This guide link is old or isn’t right. Ask your crew lead for the current one.'}}catch(e){GATE={mode:'note',msg:NOLOAD}}}
+  else if(!GATE){var s=session();
+    if(!s)GATE={mode:'signin'};
+    else{TOK=s.access_token;try{var m=rpc('guide_me',{p_city:C},true,null,TOK);ME=m;
+        if(m&&m.ok&&m.data){D=m.data;window.__GUIDE_AT=m.at}
+        else if(m&&m.off)GATE={mode:'note',msg:'This guide isn’t open yet. Check back closer to the event.',who:m.mask};
+        else if(m&&m.signed_in)GATE={mode:'ask',who:m.mask,asked:!!m.asked};
+        else{store(null);GATE={mode:'signin'}}}
+      catch(e){if(e.status===401||e.status===403){store(null);GATE={mode:'signin'}}else GATE={mode:'note',msg:NOLOAD}}}}
+  if(D){window.__CFG=D.cfg||null;if(D.event)document.title='Events Crews · '+D.event}
   var calls={
-    guideData:function(){if(!D)throw new Error(ERR);return JSON.stringify({base:D.base,overlay:D.overlay,ann:D.ann||[]})},
-    guideUrl:function(){return location.href.split('#')[0]+'&r'},
+    guideData:function(){if(!D)throw new Error((GATE&&GATE.msg)||'Not signed in');return JSON.stringify({base:D.base,overlay:D.overlay,ann:D.ann||[]})},
+    guideUrl:function(){return location.href.split('#')[0]+(K?'&r':'')},
     hqUsage:function(){return true},
-    guideSubmitAvail:function(p,done,fail){rpc('guide_submit',{p_city:C,p_key:K,p_payload:p},false,function(ok){ok===true?done(ok):fail(new Error('Not sent'))});return undefined}};
+    guideSubmitAvail:function(p,done,fail){rpc('guide_submit',{p_city:C,p_key:K,p_payload:p},false,function(ok){ok===true?done(ok):fail(new Error('Not sent'))},TOK);return undefined}};
   function mk(ok,fail){return new Proxy({},{get:function(_,n){if(n==='withSuccessHandler')return function(f){return mk(f,fail)};if(n==='withFailureHandler')return function(f){return mk(ok,f)};if(n==='withUserObject')return function(){return mk(ok,fail)};
-    return function(){var a=[].slice.call(arguments);setTimeout(function(){try{var f=calls[n];if(!f)throw new Error(n+' is not available here');if(n==='guideSubmitAvail'){f(a[0],ok||function(){},fail||function(){});return}var v=f.apply(null,a);ok&&ok(v)}catch(e){fail&&fail(e)}},0)}}})}
+    return function(){var a=[].slice.call(arguments);if(GATE&&n==='guideData')return;setTimeout(function(){try{var f=calls[n];if(!f)throw new Error(n+' is not available here');if(n==='guideSubmitAvail'){f(a[0],ok||function(){},fail||function(){});return}var v=f.apply(null,a);ok&&ok(v)}catch(e){fail&&fail(e)}},0)}}})}
   window.google={script:{run:mk(null,null)}};
-  /* no guide: show only the note, nothing of the guide's own page */
-  if(ERR)document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<main style="max-width:520px;margin:12vh auto;padding:24px;font:17px/1.5 Public Sans,system-ui,sans-serif;color:#11152a"><p style="font:900 34px/1 Big Shoulders Display,Impact,sans-serif;margin:0 0 14px">EVENTS<span style="color:#ff5a1f">CREWS</span></p><p style="margin:0">'+ERR+'</p></main>'});
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  var CSS='<style>.gate{max-width:520px;margin:10vh auto;padding:24px;font:17px/1.5 Public Sans,system-ui,sans-serif;color:#11152a}.gate h1{font:900 34px/1 Big Shoulders Display,Impact,sans-serif;margin:0 0 14px}.gate h1 span{color:#ff5a1f}.gate p{margin:0 0 14px}'
+    +'.gate .btn{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 Public Sans,system-ui,sans-serif;padding:13px 18px;border:2px solid #11152a;background:#fff;color:#11152a;box-shadow:4px 4px 0 #11152a;cursor:pointer;text-decoration:none}.gate .btn.primary{background:#ff5a1f;color:#fff}'
+    +'.gate .link{background:none;border:0;padding:0;color:#11152a;text-decoration:underline;font:inherit;cursor:pointer}.gate label{display:block;font-weight:700;margin:12px 0 4px}.gate input,.gate textarea{width:100%;box-sizing:border-box;font:16px/1.4 Public Sans,system-ui,sans-serif;padding:10px;border:2px solid #11152a}'
+    +'.gate .muted{color:#555b70;font-size:15px}</style>';
+  var G='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  function gate(){var g=GATE,h='<main class="gate"><h1>EVENTS<span>CREWS</span></h1>';
+    if(g.mode==='signin')h+='<p><b>Volunteer guide.</b> Sign in with the Google account you used to sign up. A Gmail or an Acts2 account both work.</p>'+(g.msg?'<p class="muted">'+esc(g.msg)+'</p>':'')+'<p><button class="btn" id="gIn" type="button">'+G+'Sign in with Google</button></p><p class="muted">We only use your sign-in to check you’re on this event’s volunteer list.</p>';
+    else if(g.mode==='ask')h+='<p>You’re signed in as <b>'+esc(g.who)+'</b>, but that email isn’t on this event’s volunteer list yet.</p>'
+      +(g.asked?'<p id="gDone"><b>You asked for access.</b> A volunteer lead will let you in. Reload this page later to check.</p>'
+        :'<form id="gAsk"><label for="gName">Your name</label><input id="gName" maxlength="80" autocomplete="name" required><label for="gNote">Anything the volunteer lead should know <span class="muted">(optional)</span></label><textarea id="gNote" rows="3" maxlength="300" placeholder="e.g. I signed up with my school email"></textarea><p style="margin-top:14px"><button class="btn primary" type="submit">Ask for access</button></p></form><p id="gDone" hidden><b>Sent.</b> A volunteer lead will let you in. Reload this page later to check.</p>')
+      +'<p><button class="link" id="gOther" type="button">Use a different Google account</button></p>';
+    else h+='<p>'+esc(g.msg)+'</p>'+(g.who?'<p class="muted">Signed in as '+esc(g.who)+'. <button class="link" id="gOther" type="button">Use a different Google account</button></p>':'');
+    document.body.innerHTML=CSS+h+'</main>';
+    var b=document.getElementById('gIn');if(b)b.onclick=function(){signIn(false)};
+    var o=document.getElementById('gOther');if(o)o.onclick=function(){signOut(true)};
+    var f=document.getElementById('gAsk');if(f)f.onsubmit=function(e){e.preventDefault();var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
+      rpc('guide_ask',{p_city:C,p_name:document.getElementById('gName').value.trim(),p_note:document.getElementById('gNote').value.trim()},false,function(ok){
+        if(ok===true){f.hidden=true;document.getElementById('gDone').hidden=false}else{btn.disabled=false;btn.textContent='Ask for access';alert('That didn’t send. Try again in a few minutes.')}},TOK)};}
+  if(GATE)document.addEventListener('DOMContentLoaded',gate);
+  /* signed in and in: a small "signed in as" line with Sign out */
+  if(D&&TOK&&ME)document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:50;font:13px/1.3 Public Sans,system-ui,sans-serif;background:#fff;color:#11152a;border:2px solid #11152a;padding:6px 10px';
+    b.innerHTML='Signed in as '+esc(ME.mask)+' · <button type="button" style="background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer;color:inherit">Sign out</button>';b.querySelector('button').onclick=function(){signOut(false)};document.body.appendChild(b)});
 })();
 </script>
-<title>Events Crews · Ignition NorCal 2026</title>
+<title>Events Crews · Volunteer guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -206,7 +253,7 @@ footer{padding-bottom:64px;color:var(--muted);font-size:13px}
 <div class="wrap">
 <header>
   <div class="g-brand" aria-label="Events Crews"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#FF5A1F"/><g fill="#fff"><circle cx="38" cy="40" r="9"/><circle cx="60" cy="40" r="9"/><circle cx="38" cy="64" r="9"/><circle cx="60" cy="64" r="9"/><circle cx="82" cy="64" r="9"/><circle cx="38" cy="88" r="9"/><circle cx="60" cy="88" r="9"/><circle cx="82" cy="88" r="9"/></g><circle cx="82" cy="40" r="9" fill="#11152A"/></svg><b>EVENTS<em>CREWS</em></b></div>
-  <div class="eyebrow">Ignition NorCal 2026 · Volunteer guide</div>
+  <div class="eyebrow">Events Crews · Volunteer guide</div>
   <h1>Find your <span>crew</span></h1>
   <div class="meta"><span>Fri 10/23 · 6–10pm</span><span>Sat 10/24 · 10am–9pm</span><span>HB campus</span><span>Questions: Jon &amp; Kim Scott</span></div>
   <div class="updated"><span><span id="asof">Updated …</span></span><button class="refresh" id="refreshBtn" type="button" onclick=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Refresh</button><button class="refresh" id="themeBtn" type="button" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="themeTxt">Auto</span></button></div>
@@ -254,7 +301,7 @@ footer{padding-bottom:64px;color:var(--muted);font-size:13px}
 <script>
 /* Region config from the Apps Script server (Region.gs). Absent = NorCal, whose values are built in below. */
 const GCFG=window.__CFG||null;
-const GEV=(GCFG&&GCFG.event)||"Ignition NorCal 2026",GCONTACT=(GCFG&&GCFG.contact)||(GCFG?"your crew lead":"your crew lead"),GCONTACT_OR=(GCFG&&GCFG.contact)||(GCFG?"your crew lead":"Jon or Kim Scott");
+const GEV=(GCFG&&GCFG.event)||"Events Crews",GCONTACT=(GCFG&&GCFG.contact)||(GCFG?"your crew lead":"your crew lead"),GCONTACT_OR=(GCFG&&GCFG.contact)||(GCFG?"your crew lead":"Jon or Kim Scott");
 const GDAY=GCFG&&GCFG.days?Object.fromEntries(GCFG.days.map(d=>[d.key,d.label])):{Fri:"Fri 10/23",Sat:"Sat 10/24"};
 const GDAYLONG=Object.fromEntries(Object.entries(GDAY).map(([k,l])=>[k,l.replace(/^Fri\b/,"Friday").replace(/^Sat\b/,"Saturday").replace(/^Sun\b/,"Sunday")]));
 if(GCFG){try{const pl=document.getElementById("placesNC");if(pl)pl.remove();const wi=document.getElementById("who");if(wi)wi.placeholder="Type your first and last name";document.title="Events Crews \u00b7 "+GEV;const e=document.querySelector(".eyebrow");if(e)e.textContent=GEV+" \u00b7 Volunteer guide";
