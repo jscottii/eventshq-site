@@ -82,7 +82,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
     if (!p || !p.email) return show("bad", "Google didn't say who signed in. Try again.");
     if (String(p.email_verified) !== "true") return show("bad", "Google hasn't verified <b>" + esc(p.email) + "</b>, so it can't be used here.", '<button class="btn" type="button" id="swAcct">Use a different account</button>');
     if (!(Number(p.exp) * 1000 > Date.now())) return show("bad", "That sign-in has already expired. Try again.");
-    var user = { email: p.email, hd: p.hd || "", name: p.name || "", picture: p.picture || "" };
+    var user = { email: p.email, hd: p.hd || "", name: p.name || "", first: p.given_name || "", last: p.family_name || "", picture: p.picture || "" };
     var org = C.findOrg(user.email, user.hd);
     S.set(user);
     try { sessionStorage.setItem("ehq.idt", JSON.stringify({ t: cred, exp: p.exp })); } catch(e){}   /* the network view checks this token with Google itself */

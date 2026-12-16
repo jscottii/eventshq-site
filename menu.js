@@ -32,7 +32,7 @@
   function mount(el, opts){
     if (!el || el.dataset.um) return; el.dataset.um = "1";
     var u = opts.user || {}, email = String(u.email || "").toLowerCase();
-    var name = u.name || email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+    var name = u.name || [u.first, u.last].filter(Boolean).join(" ") || email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); });
     var ini = name.split(/\s+/).map(function(w){ return w.charAt(0); }).slice(0, 2).join("").toUpperCase();
     el.className = "um";
     el.innerHTML = '<button type="button" class="um-btn" id="umBtn" aria-haspopup="true" aria-expanded="false" aria-controls="umMenu" title="' + esc(email) + '">' +
@@ -43,6 +43,7 @@
     if (me && me.email !== email) me = null;
     function draw(){
       menu.innerHTML = '<div class="um-hd"><b>' + esc(name) + '</b><span>' + esc(email) + '</span></div>' +
+        '<a role="menuitem" href="profile.html">Your profile<small>Your name, photo and access to each city</small></a>' +
         '<a role="menuitem" href="events.html">Your events</a>' +
         '<a role="menuitem" href="network.html">Network view<small>Registrations and crews for the cities shared with you</small></a>' +
         '<a role="menuitem" href="network.html?view=request">Ask for access<small>To view or edit a city</small></a>' +
@@ -57,20 +58,27 @@
     menu.addEventListener("click", function(e){ var b = e.target.closest("[data-um=out]"); if (b && opts.signOut) opts.signOut(); });
 
     /* are you an admin? ask the network app once per tab */
-    if (!me && opts.token){
-      var f = document.createElement("iframe");
-      f.hidden = true; f.title = "Events HQ account check"; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;
-      f.style.cssText = "position:absolute;width:0;height:0;border:0";
-      var src = new URL(APP); src.searchParams.set("view", "me"); src.searchParams.set("idt", opts.token); src.searchParams.set("parent", location.origin);
-      window.addEventListener("message", function onMsg(e){
-        var d = e.data;
-        if (!d || d.ehq !== "me" || !/(\.googleusercontent\.com|script\.google\.com)$/.test(new URL(e.origin).hostname)) return;
-        if (String(d.email || "").toLowerCase() !== email) return;
-        me = { email: email, admin: !!d.admin }; put("ehq.me", me); draw();
-        window.removeEventListener("message", onMsg); setTimeout(function(){ f.remove(); }, 0);
-      });
-      f.src = src.toString(); document.body.appendChild(f);
-    }
+    if (!me && opts.token) ask(opts.token, email, false, function(d){ me = { email: email, admin: !!d.admin }; put("ehq.me", me); draw(); });
   }
-  window.EHQMenu = { mount: mount };
+  /* Ask the network app about the signed-in person, in a hidden frame: it checks the Google sign-in itself and posts
+     the answer back to this page only. full: also each city's role, and for admins who leads which city. */
+  function ask(token, email, full, done, fail){
+    var f = document.createElement("iframe"), t = setTimeout(function(){ off(); if (fail) fail("The network app didn't answer."); }, 25000);
+    f.hidden = true; f.title = "Events HQ account check"; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;
+    f.style.cssText = "position:absolute;width:0;height:0;border:0";
+    var src = new URL(APP); src.searchParams.set("view", "me"); src.searchParams.set("idt", token); src.searchParams.set("parent", location.origin);
+    if (full) src.searchParams.set("full", "1");
+    function off(){ clearTimeout(t); window.removeEventListener("message", onMsg); setTimeout(function(){ f.remove(); }, 0); }
+    function onMsg(e){
+      var d = e.data;
+      if (!d || d.ehq !== "me" || !/(\.googleusercontent\.com|script\.google\.com)$/.test(new URL(e.origin).hostname)) return;
+      if (String(d.email || "").toLowerCase() !== String(email || "").toLowerCase()) return;
+      off(); done(d);
+    }
+    window.addEventListener("message", onMsg);
+    f.src = src.toString(); document.body.appendChild(f);
+  }
+  /* your Google sign-in token for this tab, while it's still good */
+  function token(){ try { var t = JSON.parse(sessionStorage.getItem("ehq.idt") || "null"); return t && t.t && (!t.exp || t.exp * 1000 > Date.now() + 60000) ? t.t : ""; } catch(e){ return ""; } }
+  window.EHQMenu = { mount: mount, ask: ask, token: token };
 })();
