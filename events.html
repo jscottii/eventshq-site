@@ -34,6 +34,7 @@
 .ask-line{margin-top:22px;font-size:14px;color:var(--muted)}
 .ask-line a,.t-act .ask{color:var(--ink)}
 .t.done .t-top{background:var(--muted)}
+.net-t .t-top{background:var(--teal)}
 .net{margin-top:44px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:3px solid var(--ink);background:var(--white);padding:18px 20px;box-shadow:var(--hard)}
 .net h3{font-size:30px}
 .net p{color:var(--muted);font-size:14px;margin-top:4px}
@@ -104,25 +105,59 @@
 
   var groups = [], by = {};
   hqs.forEach(function(a){ var g = a.group || "Events"; if (!by[g]){ by[g] = []; groups.push(g); } by[g].push(a); });
-  /* every city opens view only (the network view: people on the Access list, no contact details); editing is in its own HQ */
-  var view = function(a){ return "network.html?region=" + encodeURIComponent(a.name); };
-  var tile = function(a){
-    var finished = !a.url;
-    return '<article class="t' + (finished ? ' done' : '') + '"><div class="t-top"></div><div class="t-body"><h3>' + esc(a.name) + '</h3><p>' + esc(a.note || "") + (finished ? ' \u00b7 finished' : '') + '</p></div>' +
-      '<div class="t-act"><a class="btn sm primary" href="' + esc(view(a)) + '">View</a>' +
-      (a.url ? '<a class="btn sm" href="' + esc(wrap(ws(a.url), a.name + " HQ")) + '">Edit in HQ</a>' : "") +
-      (a.crews ? '<a class="btn sm" href="' + esc(wrap(ws(a.crews), a.name + " volunteer guide")) + '">Volunteer guide</a>' : "") +
-      (a.url ? '<a class="ask" href="network.html?view=request&amp;region=' + encodeURIComponent(a.name) + '">Ask for access</a>' : "") + '</div></article>';
+
+  /* One Open button per event, chosen by what you can do there: anyone who edits it (themselves, or through a Google
+     group that edits its Drive folder) goes into its HQ; anyone who can only view it gets the network view, with no
+     contact details; anyone else can ask. The roles come from the network app (?view=me&full=1). */
+  var R = null; try { R = JSON.parse(sessionStorage.getItem("ehq.roles") || "null"); } catch(e){}
+  if (R && R.email !== user.email) R = null;
+  var roleOf = function(a){
+    if (!R || !R.cities) return null;
+    var n = String(a.name).toLowerCase();
+    return R.cities.filter(function(c){ return [c.name].concat(c.names || []).some(function(x){ return String(x).toLowerCase() === n; }); })[0] || { role: "", manage: false };
   };
+  var view = function(a){ return "network.html?region=" + encodeURIComponent(a.name); };
+  var ask = function(a){ return "network.html?view=request&region=" + encodeURIComponent(a.name); };
+  var guideLink = function(a){ return a.gid ? "https://eventshq.online/guide.html?c=" + encodeURIComponent(a.gid) : ""; };
+  var tile = function(a){
+    var finished = !a.url, c = roleOf(a), edit = c && (c.role === "Editor" || c.role === "Owner") && !finished, see = !c || !!c.role || finished;
+    var open = edit ? '<a class="btn sm primary" href="' + esc(wrap(ws(a.url), a.name + " HQ")) + '">Open</a>' :
+      see ? '<a class="btn sm primary" href="' + esc(view(a)) + '">Open</a>' :
+      '<a class="btn sm primary" href="' + esc(ask(a)) + '">Ask for access</a>';
+    var how = !c ? "" : edit ? "You can edit" : c.role === "Viewer" ? "View only" : finished ? "" : "No access yet";
+    var g = guideLink(a), guide = g && !finished ? '<a class="btn sm" href="' + esc(g) + '" target="_blank" rel="noopener">Volunteer guide</a>' :
+      (a.crews && !finished ? '<a class="btn sm" href="' + esc(wrap(ws(a.crews), a.name + " volunteer guide")) + '">Volunteer guide</a>' : "");
+    var share = g && !finished && c && c.manage ? '<button type="button" class="btn sm" data-copy="' + esc(g) + '" data-name="' + esc(a.name) + '">Copy guide link</button>' : "";
+    return '<article class="t' + (finished ? ' done' : '') + '"><div class="t-top"></div><div class="t-body"><h3>' + esc(a.name) + '</h3><p>' + esc(a.note || "") + (finished ? ' \u00b7 finished' : '') + (how ? ' \u00b7 ' + how : '') + '</p></div>' +
+      '<div class="t-act">' + open + guide + share +
+      (c && c.role === "Viewer" && !finished ? '<a class="ask" href="' + esc(ask(a)) + '">Ask to edit</a>' : "") + '</div></article>';
+  };
+  /* the network view sits with the events, as the first tile */
+  var netTile = net ? '<article class="t net-t"><div class="t-top"></div><div class="t-body"><h3>Network view</h3><p>' + esc(net.note || "Every city in one place") + '</p></div>' +
+    '<div class="t-act"><a class="btn sm primary" href="' + esc(net.url) + '">Open</a></div></article>' : "";
   var planHtml = plan ? '<section><span class="step-tag">1 · Plan</span><article class="plan"><div class="t-top"></div><div class="t-body"><h3>' + esc(plan.name) + '</h3><p>' + esc(plan.note || "") + '</p>' +
       '<div class="types"><span>League</span><span>Tournament</span><span>Tournament day</span><span>Multi-day</span></div></div>' +
       '<div class="t-act"><a class="btn sm primary" href="' + esc(wrap(ws(plan.url), plan.name)) + '">Open Planning</a></div></article></section>' : "";
-  var hqHtml = '<section><span class="step-tag">' + (plan ? "2 · " : "") + 'Run each event</span>' + (groups.length ? groups.map(function(g){
-      return '<div class="l-group"><span class="mono">' + esc(g) + '</span><div class="tiles">' + by[g].map(tile).join("") + '</div></div>';
-    }).join("") + '<p class="ask-line">Each city is shared with the people Jon adds. Need to view or edit one? <a href="network.html?view=request">Ask for access</a>, and Jon and that city\'s leads get the request. Admins: <a href="network.html?view=access">manage access</a>.</p>' : '<p class="l-empty">No event dashboards yet. Plan an event first, and its HQ shows up here.</p>') + '</section>';
-
-  $("body").innerHTML = (plan ? '<div class="flow">' + planHtml + '<span class="arrow" aria-hidden="true">&rarr;</span>' + hqHtml + '</div>' : '<div style="margin-top:40px">' + hqHtml + '</div>') +
-    (net ? '<div class="net"><div><h3>' + esc(net.name) + '</h3><p>' + esc(net.note || "") + '</p></div><a class="btn" href="' + esc(net.url) + '">Open the network view</a></div>' : "");
+  function draw(){
+    var hqHtml = '<section><span class="step-tag">' + (plan ? "2 · " : "") + 'Run each event</span>' + (groups.length ? groups.map(function(g, i){
+        return '<div class="l-group"><span class="mono">' + esc(g) + '</span><div class="tiles">' + (i === 0 ? netTile : "") + by[g].map(tile).join("") + '</div></div>';
+      }).join("") + '<p class="ask-line">Open takes you into an event\'s HQ when you can edit it, or a view-only page when you can view it. Need more? <a href="network.html?view=request">Ask for access</a>, and Jon and that city\'s leads get the request.' + (R && R.manage ? ' <a href="network.html?view=access">Manage access</a>.' : '') + '</p>' : '<p class="l-empty">No event dashboards yet. Plan an event first, and its HQ shows up here.</p>') + '</section>';
+    $("body").innerHTML = plan ? '<div class="flow">' + planHtml + '<span class="arrow" aria-hidden="true">&rarr;</span>' + hqHtml + '</div>' : '<div style="margin-top:40px">' + hqHtml + '</div>';
+  }
+  draw();
+  $("body").addEventListener("click", function(e){
+    var b = e.target.closest("[data-copy]"); if (!b) return;
+    var link = b.getAttribute("data-copy"), done = function(){ var t = b.textContent; b.textContent = "Copied"; setTimeout(function(){ b.textContent = t; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, function(){ window.prompt("Copy the " + b.getAttribute("data-name") + " guide link:", link); });
+    else window.prompt("Copy the " + b.getAttribute("data-name") + " guide link:", link);
+  });
+  /* ask the network app what you can do in each city (once per tab), then redraw the buttons */
+  var tok = idt && idt.t && (!idt.exp || idt.exp * 1000 > Date.now()) ? idt.t : "";
+  if (!R && tok && !pv && window.EHQMenu && window.EHQMenu.ask) window.EHQMenu.ask(tok, user.email, true, function(d){
+    R = { email: user.email, cities: d.cities || [], manage: !!(d.admin || d.manage) };
+    try { sessionStorage.setItem("ehq.roles", JSON.stringify(R)); } catch(e){}
+    draw();
+  }, function(){});
 })();
 </script>
 </body>

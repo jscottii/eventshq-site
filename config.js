@@ -15,7 +15,8 @@ window.EHQ = {
      - redirect: send them straight to one app instead of the launcher.
      - apps, in the order they're shown:
          kind "planning"  Events Planning, where an event is planned from its type (shown first, as step 1)
-         kind "hq"        one event's HQ dashboard (grouped by group), with its volunteer guide (crews)
+         kind "hq"        one event's HQ dashboard (grouped by group), with its volunteer guide (crews);
+                          gid: the event's id for the public guide (guide.html?c=<gid>)
          kind "network"   the network view (registrations by region)
        An app with no url is hidden.
      This list is public (anyone can view the page source). The real access check is each Apps Script deployment's
@@ -30,23 +31,23 @@ window.EHQ = {
       apps: [
         { kind: "planning", name: "Events Planning", note: "Pick an event type: volleyball league, tournament, tournament day or a multi-day event. Planning sets up the days, roles and plan.",
           url: "https://script.google.com/a/macros/acts2.network/s/AKfycbxFbbV5mtr7F9chYlLFQIbvubybZ_PVeRZ31KBeQVT10y4ASZ0oZnu9n3S2OHA-DqxN/exec" },
-        { kind: "hq", group: "Ignition 2027", name: "Atlanta", note: "Fri 2/12 – Sat 2/13",
+        { kind: "hq", group: "Ignition 2027", name: "Atlanta", gid: "atlanta-2027", note: "Fri 2/12 – Sat 2/13",
           url: "https://script.google.com/macros/s/AKfycbwe5JpWZy48x6T1c18pEf-es-ZzSPxft1P21E3700_6LVUIZGy4TwVTD1AHiFBHTMkP/exec",
           crews: "https://script.google.com/macros/s/AKfycbyb4-vV6qsefwj-JtZHKne1XHu6Tm6-lxRHly9GB5eAFvQXQ-EtK5HkW1YnWATZ50kFbA/exec" },
-        { kind: "hq", group: "Ignition 2027", name: "New York", note: "Sat 2/20 – Sun 2/21",
+        { kind: "hq", group: "Ignition 2027", name: "New York", gid: "newyork-2027", note: "Sat 2/20 – Sun 2/21",
           url: "https://script.google.com/macros/s/AKfycbzHVebkIBAPnmPZK0iva8zR7M7vDDEUaR7LS4YtFsX5_tkeRKVC2wsdQuwGLI241kgS/exec",
           crews: "https://script.google.com/macros/s/AKfycbxUDVPxzTwZG88EGXag7SJ0R6FHoPTyt7R2lkVfaXQRPfmLZ-pF_Jsrmm-I501pmzRNzA/exec" },
-        { kind: "hq", group: "Ignition 2027", name: "Chicago", note: "Fri 3/19 – Sat 3/20",
+        { kind: "hq", group: "Ignition 2027", name: "Chicago", gid: "chicago-2027", note: "Fri 3/19 – Sat 3/20",
           url: "https://script.google.com/macros/s/AKfycbysO3woWepmPypDlQ4ru_peE3KnBuD5gQD4sb88f-HVpvm4S-9W8Oa19l8vk7br3Ezd/exec",
           crews: "https://script.google.com/macros/s/AKfycbwqs3sbHF5ouKcFM9kRnvYpSMzbieo9ws2A7aVRfjrfZ0i6k1XdUQcGTe59nEar-AV0UQ/exec" },
-        { kind: "hq", group: "Ignition 2027", name: "Austin", note: "Sat 4/10 · Mini-Ignition",
+        { kind: "hq", group: "Ignition 2027", name: "Austin", gid: "dallas-2027", note: "Sat 4/10 · Mini-Ignition",
           url: "https://script.google.com/macros/s/AKfycbwm5HrSM7x-YxgbC1Xonnh1ijr4QSzxDyxdtqMYu6mGrG-pY2zYebbU6Jryz9zMvd2w/exec",
           crews: "https://script.google.com/macros/s/AKfycbxCWNkTTbaLzUY2GSUg4_MaFNg_AF_YaDrt1Humu7CccU-T34IV7xHyBqoBLt7O7AgH-A/exec" },
-        { kind: "hq", group: "Ignition 2027", name: "Vancouver", note: "Sat 4/3",
+        { kind: "hq", group: "Ignition 2027", name: "Vancouver", gid: "vancouver-2027", note: "Sat 4/3",
           url: "https://script.google.com/macros/s/AKfycbx87rcT41DLHOuuvwRyOlEXAdFvKpFWriY03dEys49rc9iZTlX2uermvNLVMl9qdHk/exec",
           crews: "https://script.google.com/macros/s/AKfycbysD-mjuaee4Me-5-2ET3qTGNp7-NGnxf4a2qF6hjtB4WY3CDxrL-LsgnwFbFNIIBtj/exec" },
-        { kind: "hq", group: "Ignition 2026", name: "NorCal", note: "Fri 10/23 – Sat 10/24", url: "" },
-        { kind: "hq", group: "Ignition 2026", name: "SoCal", note: "Fri 11/6 – Sat 11/7", url: "" },
+        { kind: "hq", group: "Ignition 2026", name: "NorCal", gid: "norcal-2026", note: "Fri 10/23 – Sat 10/24", url: "" },
+        { kind: "hq", group: "Ignition 2026", name: "SoCal", gid: "socal-2026", note: "Fri 11/6 – Sat 11/7", url: "" },
         { kind: "network", name: "Events HQ · Network", note: "Every Ignition in one place, one city at a time. For city leads and the people Jon adds.", url: "network.html" }
       ]
     }
