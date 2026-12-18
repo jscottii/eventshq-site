@@ -47,7 +47,7 @@
         '<a role="menuitem" href="events.html">Your events</a>' +
         '<a role="menuitem" href="network.html">Network view<small>Registrations and crews for the cities shared with you</small></a>' +
         '<a role="menuitem" href="network.html?view=request">Ask for access<small>To view or edit a city</small></a>' +
-        (me && me.admin ? '<div class="um-sec">Admin</div><a role="menuitem" href="network.html?view=access" data-um="manage">Manage access<small>Who can view or edit each city, like sharing in Google Drive</small></a>' : "") +
+        (me && (me.admin || me.manage) ? '<div class="um-sec">' + (me.superAdmin ? "Super admin" : me.admin ? "Admin" : "Event lead") + '</div><a role="menuitem" href="network.html?view=access" data-um="manage">Manage access<small>' + (me.admin ? "Who can view or edit each city, and the Team view of every city" : "Who can view or edit the events you lead") + '</small></a>' : "") +
         '<div class="um-sec">Account</div><button type="button" role="menuitem" data-um="out">Sign out</button>';
     }
     draw();
@@ -58,7 +58,7 @@
     menu.addEventListener("click", function(e){ var b = e.target.closest("[data-um=out]"); if (b && opts.signOut) opts.signOut(); });
 
     /* are you an admin? ask the network app once per tab */
-    if (!me && opts.token) ask(opts.token, email, false, function(d){ me = { email: email, admin: !!d.admin }; put("ehq.me", me); draw(); });
+    if (!me && opts.token) ask(opts.token, email, false, function(d){ me = { email: email, admin: !!d.admin, manage: !!(d.admin || d.manage), superAdmin: !!d.superAdmin }; put("ehq.me", me); draw(); });
   }
   /* Ask the network app about the signed-in person, in a hidden frame: it checks the Google sign-in itself and posts
      the answer back to this page only. full: also each city's role, and for admins who leads which city. */
