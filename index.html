@@ -33,6 +33,76 @@
 @media (max-width:960px){.chain{grid-template-columns:1fr}.chain .link{justify-self:center;transform:rotate(90deg);font-size:40px}.chain .link:last-of-type{transform:none}}
 .reel-grid.one{grid-template-columns:minmax(0,860px)}
 @media (max-width:760px){.reel-grid{grid-template-columns:1fr}}
+/* features: hover (or tap) a box to see an example */
+.feat>div{position:relative;min-height:232px;overflow:hidden;outline:none}
+.feat>div .hint{position:absolute;right:12px;bottom:10px;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.feat>div .hint::before{content:"\25B8  "}
+.ex{position:absolute;inset:0;background:var(--white);padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(12px);transition:opacity .16s,transform .16s;pointer-events:none}
+.ex>.mono{color:var(--ember-d)}
+.feat>div.on .ex{opacity:1;transform:none;pointer-events:auto}
+@media (hover:hover){.feat>div:hover .ex{opacity:1;transform:none;pointer-events:auto}}
+.feat>div:focus-visible{box-shadow:inset 0 0 0 3px var(--ember)}
+@media (hover:hover){.feat>div .hint .t{display:none}}
+@media (hover:none){.feat>div .hint .h{display:none}}
+@media (prefers-reduced-motion:reduce){.ex{transition:none;transform:none}}
+/* bits used inside the examples */
+.x-row{display:flex;align-items:center;gap:8px;font-size:13px}
+.x-row b{min-width:86px;font-size:13px}
+.x-sq{display:flex;gap:3px}
+.x-sq i{width:13px;height:13px;border:2px solid var(--ink);background:var(--teal)}
+.x-sq i.o{background:var(--white)}
+.x-pill{font:600 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 6px;border:2px solid var(--ink);background:var(--white);white-space:nowrap}
+.x-pill.hot{background:var(--ember)}
+.x-pill.ok{background:var(--teal)}
+.x-tabs{display:flex}
+.x-tabs span{font:700 10.5px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;padding:6px 9px;border:2px solid var(--ink);margin-right:-2px}
+.x-tabs span.on{background:var(--ink);color:var(--white)}
+.x-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.x-list li{display:flex;align-items:center;gap:8px;font-size:13px;border:2px solid var(--ink);padding:6px 8px;background:var(--paper)}
+.x-list li .sp{margin-left:auto}
+.x-bar{display:grid;grid-template-columns:92px 1fr 34px;gap:8px;align-items:center;font-size:12.5px}
+.x-bar span{height:12px;border:2px solid var(--ink);background:var(--paper)}
+.x-bar span i{display:block;height:100%;background:var(--ember)}
+.x-bar em{font:600 12px var(--mono);font-style:normal;text-align:right}
+.x-paper{border:2px solid var(--ink);background:#fffdf7;padding:8px 10px;font-size:12.5px;box-shadow:3px 3px 0 var(--ink)}
+.x-paper b{display:block;font:900 15px/1 var(--display);text-transform:uppercase;margin-bottom:6px}
+.x-paper div{display:flex;gap:8px;align-items:center;border-bottom:1px dashed rgba(17,21,42,.35);padding:3px 0}
+.x-paper div i{width:11px;height:11px;border:2px solid var(--ink);flex:none}
+.x-phone{align-self:center;width:118px;border:3px solid var(--ink);padding:8px 6px 10px;background:var(--ink);box-shadow:4px 4px 0 var(--ember)}
+.x-phone div{background:var(--white);padding:6px;display:grid;gap:5px}
+.x-phone b{font:900 13px/1 var(--display);text-transform:uppercase}
+.x-phone span{height:9px;border:2px solid var(--ink);background:var(--paper)}
+.x-phone span.e{background:var(--ember)}
+
+/* reels: click to watch full size */
+.reel-media{position:relative}
+.reel-open{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;z-index:2}
+.reel-open:focus-visible{outline:4px solid var(--ember);outline-offset:-4px}
+.reel-open span{position:absolute;right:12px;bottom:12px;font:700 12px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border:2px solid var(--ink);background:var(--ember);color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .07s}
+.reel-open:hover span{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.reel:has(.reel-open:hover){box-shadow:12px 12px 0 var(--ember)}
+
+/* the full-size player */
+dialog.player{border:0;padding:0;background:none;max-width:min(1200px,94vw);width:100%;overflow:visible;color:var(--ink)}
+dialog.player::backdrop{background:rgba(11,13,24,.86);backdrop-filter:blur(3px)}
+.pl-box{background:var(--paper);border:3px solid var(--paper);box-shadow:10px 10px 0 var(--ember)}
+.pl-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:3px solid var(--ink);background:var(--white)}
+.pl-top .tile{width:18px;height:18px;border:2px solid var(--ink)}
+.pl-top b{font-family:var(--display);font-size:24px;text-transform:uppercase}
+.pl-top .mono{color:var(--muted)}
+.pl-x{margin-left:auto;width:40px;height:40px;border:2px solid var(--ink);background:var(--white);font:700 20px/1 var(--body);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.pl-x:hover{background:var(--ember)}
+.pl-box video{display:block;width:100%;max-height:calc(92vh - 140px);background:var(--ink);cursor:pointer}
+.pl-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:3px solid var(--ink);background:var(--white)}
+.pl-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:2px solid var(--ink);background:var(--white);font:700 12.5px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.pl-btn:hover{background:var(--flare)}
+.pl-btn:active{transform:translate(3px,3px);box-shadow:none}
+.pl-btn svg{width:14px;height:14px}
+.pl-seek{flex:1;height:16px;border:2px solid var(--ink);background:var(--paper);cursor:pointer;position:relative}
+.pl-seek i{position:absolute;left:0;top:0;bottom:0;background:var(--ember);width:0}
+.pl-time{font:600 12px/1 var(--mono);min-width:86px;text-align:right}
+.pl-x:focus-visible,.pl-btn:focus-visible,.pl-seek:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+@media (max-width:600px){.pl-time{display:none}.pl-btn .lbl{display:none}.pl-top .mono{display:none}}
 </style>
 </head>
 <body>
@@ -139,17 +209,17 @@
       <div class="reel-grid">
         <figure class="reel">
           <div class="reel-top"><span class="tile" style="background:#6B5BFF"></span><b>Events Planning</b><span class="mono">Plan an event</span></div>
-          <video poster="media/planning-reel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Events Planning: choosing an event type and building its plan"><source src="media/planning-reel.webm" type="video/webm"><source src="media/planning-reel.mp4" type="video/mp4"></video>
+          <div class="reel-media"><button type="button" class="reel-open" data-reel="planning" data-title="Events Planning" data-tile="#6B5BFF" data-sub="Plan an event" aria-label="Watch Events Planning full size"><span>&#9654; Watch</span></button><video poster="media/planning-reel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Events Planning: choosing an event type and building its plan"><source src="media/planning-reel.webm" type="video/webm"><source src="media/planning-reel.mp4" type="video/mp4"></video></div>
           <figcaption>Pick a type, set the days, fill the roles.</figcaption>
         </figure>
         <figure class="reel">
           <div class="reel-top"><span class="tile" style="background:#FF5A1F"></span><b>Events HQ</b><span class="mono">Run the day</span></div>
-          <video poster="media/hq-reel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Events HQ: an event dashboard with crews, open slots and registration"><source src="media/hq-reel.webm" type="video/webm"><source src="media/hq-reel.mp4" type="video/mp4"></video>
+          <div class="reel-media"><button type="button" class="reel-open" data-reel="hq" data-title="Events HQ" data-tile="#FF5A1F" data-sub="Run the day" aria-label="Watch Events HQ full size"><span>&#9654; Watch</span></button><video poster="media/hq-reel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Events HQ: an event dashboard with crews, open slots and registration"><source src="media/hq-reel.webm" type="video/webm"><source src="media/hq-reel.mp4" type="video/mp4"></video></div>
           <figcaption>See who's short, find a swap, watch registrations come in.</figcaption>
         </figure>
         <figure class="reel">
           <div class="reel-top"><span class="tile" style="background:#FFB020"></span><b>EventsCrews</b><span class="mono">For volunteers</span></div>
-          <video poster="media/crews-reel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="EventsCrews: a volunteer types their name and sees their crews, lead and schedule"><source src="media/crews-reel.webm" type="video/webm"><source src="media/crews-reel.mp4" type="video/mp4"></video>
+          <div class="reel-media"><button type="button" class="reel-open" data-reel="crews" data-title="EventsCrews" data-tile="#FFB020" data-sub="For volunteers" aria-label="Watch EventsCrews full size"><span>&#9654; Watch</span></button><video poster="media/crews-reel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="EventsCrews: a volunteer types their name and sees their crews, lead and schedule"><source src="media/crews-reel.webm" type="video/webm"><source src="media/crews-reel.mp4" type="video/mp4"></video></div>
           <figcaption>Volunteers type their name and see their crew, lead and times.</figcaption>
         </figure>
       </div>
@@ -185,16 +255,54 @@
   <section class="s" id="features" style="background:var(--white)">
     <div class="wrap">
       <div class="s-head"><span class="mono">05 / Features</span><h2>What coordinators use on the day.</h2></div>
-      <div class="feat">
-        <div><span class="mono">Planning</span><h3>Playbooks by event type</h3><p>A league, a tournament and a three-day conference each start from their own template.</p></div>
-        <div><span class="mono">Crews</span><h3>Open slots by day</h3><p>Every crew shows filled and empty spots for each day, so short crews are easy to spot.</p></div>
-        <div><span class="mono">Crews</span><h3>Swap finder</h3><p>Pick a slot and see who is free at that time and not already on another crew.</p></div>
-        <div><span class="mono">People</span><h3>Requests and changes</h3><p>Volunteer requests land in one list. Edits made in HQ are queued and written back to the sheet.</p></div>
-        <div><span class="mono">Registration</span><h3>Live counts</h3><p>Registration totals by group, pulled from your form or registration system.</p></div>
-        <div><span class="mono">Print</span><h3>Day-of sheets</h3><p>Crew lists and schedules formatted for paper, for the people who still want a clipboard.</p></div>
-        <div><span class="mono">Network</span><h3>Every location in one view</h3><p>A view-only page for leaders who oversee several cities, with a picker to switch between them.</p></div>
-        <div><span class="mono">Phones</span><h3>Built for small screens</h3><p>Coordinators walk around a lot. Every tab works on a phone and a tablet.</p></div>
-        <div><span class="mono">Sources</span><h3>See where data comes from</h3><p>A Data sources page lists every sheet HQ reads, with links and when it last read it.</p></div>
+      <div class="feat" id="featGrid">
+        <div tabindex="0" aria-label="Playbooks by event type: show an example"><span class="mono">Planning</span><h3>Playbooks by event type</h3><p>A league, a tournament and a three-day conference each start from their own template.</p><span class="hint"><span class="h">Hover for an example</span><span class="t">Tap for an example</span></span>
+          <div class="ex" aria-hidden="true"><span class="mono">Example · Playbooks by event type</span>
+            <div class="x-tabs"><span>League</span><span class="on">Tournament</span><span>Conference</span></div>
+            <ul class="x-list"><li>12 weeks out: set the date and courts<span class="sp x-pill ok">Done</span></li><li>6 weeks out: open team sign-ups<span class="sp x-pill hot">Next</span></li><li>1 week out: print brackets<span class="sp x-pill">Later</span></li></ul>
+          </div></div>
+        <div tabindex="0" aria-label="Open slots by day: show an example"><span class="mono">Crews</span><h3>Open slots by day</h3><p>Every crew shows filled and empty spots for each day, so short crews are easy to spot.</p><span class="hint"><span class="h">Hover for an example</span><span class="t">Tap for an example</span></span>
+          <div class="ex" aria-hidden="true"><span class="mono">Example · Open slots by day</span>
+            <div class="x-tabs"><span>Fri</span><span class="on">Sat</span></div>
+            <div class="x-row"><b>Welcome</b><span class="x-sq"><i></i><i></i><i></i><i class="o"></i></span><span class="x-pill hot">Short 1</span></div>
+            <div class="x-row"><b>Kitchen</b><span class="x-sq"><i></i><i></i><i></i><i></i><i></i></span><span class="x-pill ok">Full</span></div>
+            <div class="x-row"><b>Parking</b><span class="x-sq"><i></i><i class="o"></i><i class="o"></i></span><span class="x-pill hot">Short 2</span></div>
+          </div></div>
+        <div tabindex="0" aria-label="Swap finder: show an example"><span class="mono">Crews</span><h3>Swap finder</h3><p>Pick a slot and see who is free at that time and not already on another crew.</p><span class="hint"><span class="h">Hover for an example</span><span class="t">Tap for an example</span></span>
+          <div class="ex" aria-hidden="true"><span class="mono">Example · Swap finder</span>
+            <div class="x-row"><b>Slot</b><span class="x-pill">Parking · Sat 9–11am</span></div>
+            <ul class="x-list"><li>Dana R.<span class="sp x-pill ok">Free</span><span class="x-pill">Add</span></li><li>Marcus L.<span class="sp x-pill ok">Free</span><span class="x-pill">Add</span></li><li>Priya S.<span class="sp x-pill">On Kitchen</span></li></ul>
+          </div></div>
+        <div tabindex="0" aria-label="Requests and changes: show an example"><span class="mono">People</span><h3>Requests and changes</h3><p>Volunteer requests land in one list. Edits made in HQ are queued and written back to the sheet.</p><span class="hint"><span class="h">Hover for an example</span><span class="t">Tap for an example</span></span>
+          <div class="ex" aria-hidden="true"><span class="mono">Example · Requests and changes</span>
+            <ul class="x-list"><li>Leah K.: move me to Saturday<span class="sp x-pill">Approve</span></li><li>Ben T.: can't make Friday<span class="sp x-pill">Approve</span></li></ul>
+            <div class="x-row"><span class="x-pill hot">Sheet changes · 2</span><span>waiting to write</span></div>
+          </div></div>
+        <div tabindex="0" aria-label="Live counts: show an example"><span class="mono">Registration</span><h3>Live counts</h3><p>Registration totals by group, pulled from your form or registration system.</p><span class="hint"><span class="h">Hover for an example</span><span class="t">Tap for an example</span></span>
+          <div class="ex" aria-hidden="true"><span class="mono">Example · Live counts</span>
+            <div class="x-bar">East Bay<span><i style="width:82%"></i></span><em>64</em></div>
+            <div class="x-bar">Peninsula<span><i style="width:58%"></i></span><em>45</em></div>
+            <div class="x-bar">South Bay<span><i style="width:37%"></i></span><em>29</em></div>
+            <div class="x-row"><span class="x-pill ok">138 registered</span><span>updated 2 min ago</span></div>
+          </div></div>
+        <div tabindex="0" aria-label="Day-of sheets: show an example"><span class="mono">Print</span><h3>Day-of sheets</h3><p>Crew lists and schedules formatted for paper, for the people who still want a clipboard.</p><span class="hint"><span class="h">Hover for an example</span><span class="t">Tap for an example</span></span>
+          <div class="ex" aria-hidden="true"><span class="mono">Example · Day-of sheets</span>
+            <div class="x-paper"><b>Welcome crew · Sat</b><div><i></i>8:30 Dana R. (lead)</div><div><i></i>8:30 Marcus L.</div><div><i></i>9:00 Priya S.</div></div>
+          </div></div>
+        <div tabindex="0" aria-label="Every location in one view: show an example"><span class="mono">Network</span><h3>Every location in one view</h3><p>A view-only page for leaders who oversee several cities, with a picker to switch between them.</p><span class="hint"><span class="h">Hover for an example</span><span class="t">Tap for an example</span></span>
+          <div class="ex" aria-hidden="true"><span class="mono">Example · Every location in one view</span>
+            <div class="x-tabs"><span>Atlanta</span><span class="on">Chicago</span><span>Dallas</span></div>
+            <div class="x-row"><b>Volunteers</b><span class="x-pill">52</span><b style="min-width:0;margin-left:8px">Open slots</b><span class="x-pill hot">7</span></div>
+            <div class="x-row"><b>Registered</b><span class="x-pill ok">211</span><span class="x-pill">View only</span></div>
+          </div></div>
+        <div tabindex="0" aria-label="Built for small screens: show an example"><span class="mono">Phones</span><h3>Built for small screens</h3><p>Coordinators walk around a lot. Every tab works on a phone and a tablet.</p><span class="hint"><span class="h">Hover for an example</span><span class="t">Tap for an example</span></span>
+          <div class="ex" aria-hidden="true"><span class="mono">Example · Built for small screens</span>
+            <div class="x-phone"><div><b>Crews · Sat</b><span class="e"></span><span></span><span></span><span class="e"></span><span></span></div></div>
+          </div></div>
+        <div tabindex="0" aria-label="See where data comes from: show an example"><span class="mono">Sources</span><h3>See where data comes from</h3><p>A Data sources page lists every sheet HQ reads, with links and when it last read it.</p><span class="hint"><span class="h">Hover for an example</span><span class="t">Tap for an example</span></span>
+          <div class="ex" aria-hidden="true"><span class="mono">Example · See where data comes from</span>
+            <ul class="x-list"><li>Overall Workspace<span class="sp x-pill ok">2 min ago</span></li><li>Volunteer sign-ups<span class="sp x-pill ok">2 min ago</span></li><li>Registration<span class="sp x-pill">Not linked</span></li></ul>
+          </div></div>
       </div>
     </div>
   </section>
@@ -255,6 +363,99 @@
     vids.forEach(function(v){ io.observe(v); });
   }
 })();
+
+document.addEventListener("DOMContentLoaded", function(){
+/* features: tap (phones) or Enter/Space (keyboard) shows a box's example; hover does it with a mouse */
+(function(){
+  var boxes = [].slice.call(document.querySelectorAll("#featGrid>div"));
+  function show(b, on){ boxes.forEach(function(x){ if (x !== b) x.classList.remove("on"); }); b.classList.toggle("on", on); }
+  boxes.forEach(function(b){
+    b.addEventListener("click", function(){ show(b, !b.classList.contains("on")); });
+    b.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); show(b, !b.classList.contains("on")); } if (e.key === "Escape") b.classList.remove("on"); });
+    b.addEventListener("blur", function(){ b.classList.remove("on"); });
+  });
+})();
+
+/* reels: open one full size in front of the page, with pause/play, seek and (when it has sound) mute */
+(function(){
+  var dlg = document.getElementById("player"); if (!dlg || !dlg.showModal) return;
+  var v = document.getElementById("plVideo"), playBtn = document.getElementById("plPlay"), muteBtn = document.getElementById("plMute");
+  var seek = document.getElementById("plSeek"), fill = document.getElementById("plFill"), time = document.getElementById("plTime");
+  var inline = [].slice.call(document.querySelectorAll(".reel video")), wasPlaying = [];
+  var fmt = function(t){ t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); };
+  function hasAudio(){ return !!(v.mozHasAudio || (v.webkitAudioDecodedByteCount > 0) || (v.audioTracks && v.audioTracks.length)); }
+  function paintPlay(){
+    var p = v.paused;
+    document.getElementById("plPlayLbl").textContent = p ? "Play" : "Pause";
+    playBtn.setAttribute("aria-label", p ? "Play" : "Pause");
+    document.getElementById("plPlayIcon").innerHTML = p ? '<path d="M3 1l10 6-10 6z" fill="currentColor"/>' : '<rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/>';
+  }
+  function paintMute(){
+    document.getElementById("plMuteLbl").textContent = v.muted ? "Sound on" : "Mute";
+    muteBtn.setAttribute("aria-label", v.muted ? "Turn sound on" : "Mute");
+    document.getElementById("plWave").toggleAttribute("hidden", v.muted);
+    document.getElementById("plX").toggleAttribute("hidden", !v.muted);
+  }
+  function checkAudio(){ if (hasAudio()) muteBtn.hidden = false; }
+  function toggle(){ if (v.paused){ var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }
+  function open(btn){
+    var src = btn.parentNode.querySelector("video");
+    wasPlaying = inline.filter(function(x){ return !x.paused; });
+    inline.forEach(function(x){ x.pause(); });
+    document.getElementById("plTitle").textContent = btn.dataset.title;
+    document.getElementById("plSub").textContent = btn.dataset.sub;
+    document.getElementById("plTile").style.background = btn.dataset.tile;
+    dlg.setAttribute("aria-label", btn.dataset.title + " video");
+    v.innerHTML = src.innerHTML; v.poster = src.poster; v.muted = false; v.loop = true; muteBtn.hidden = true;
+    v.load();
+    var at = src.currentTime || 0;
+    v.addEventListener("loadedmetadata", function once(){ v.removeEventListener("loadedmetadata", once); try { v.currentTime = at; } catch(e){} checkAudio(); }, { once: true });
+    dlg.showModal();
+    var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(function(){}); paintMute(); });
+    paintPlay(); paintMute();
+    playBtn.focus();
+  }
+  function close(){ if (dlg.open) dlg.close(); }
+  dlg.addEventListener("close", function(){ v.pause(); v.removeAttribute("src"); v.innerHTML = ""; v.load(); wasPlaying.forEach(function(x){ var p = x.play(); if (p && p.catch) p.catch(function(){}); }); });
+  document.querySelectorAll(".reel-open").forEach(function(b){ b.addEventListener("click", function(){ open(b); }); });
+  document.getElementById("plClose").addEventListener("click", close);
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) close(); });   /* click outside the box */
+  playBtn.addEventListener("click", toggle);
+  v.addEventListener("click", toggle);
+  muteBtn.addEventListener("click", function(){ v.muted = !v.muted; paintMute(); });
+  v.addEventListener("play", paintPlay); v.addEventListener("pause", paintPlay);
+  v.addEventListener("timeupdate", function(){
+    var d = v.duration || 0, pct = d ? v.currentTime / d * 100 : 0;
+    fill.style.width = pct + "%"; seek.setAttribute("aria-valuenow", Math.round(pct));
+    time.textContent = fmt(v.currentTime) + " / " + fmt(d);
+    if (muteBtn.hidden) checkAudio();
+  });
+  function seekTo(x){ var r = seek.getBoundingClientRect(); if (v.duration) v.currentTime = Math.min(1, Math.max(0, (x - r.left) / r.width)) * v.duration; }
+  var drag = false;
+  seek.addEventListener("pointerdown", function(e){ drag = true; seek.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+  seek.addEventListener("pointermove", function(e){ if (drag) seekTo(e.clientX); });
+  seek.addEventListener("pointerup", function(){ drag = false; });
+  seek.addEventListener("keydown", function(e){ if (e.key === "ArrowRight"){ v.currentTime = Math.min(v.duration || 0, v.currentTime + 3); e.preventDefault(); } if (e.key === "ArrowLeft"){ v.currentTime = Math.max(0, v.currentTime - 3); e.preventDefault(); } });
+  dlg.addEventListener("keydown", function(e){
+    if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
+    if (e.key === " " || e.key === "k"){ e.preventDefault(); toggle(); }
+    if (e.key === "m" && !muteBtn.hidden){ v.muted = !v.muted; paintMute(); }
+  });
+})();
+});
 </script>
+
+<dialog class="player" id="player" aria-label="Video">
+  <div class="pl-box">
+    <div class="pl-top"><span class="tile" id="plTile"></span><b id="plTitle"></b><span class="mono" id="plSub"></span><button type="button" class="pl-x" id="plClose" aria-label="Close video">&times;</button></div>
+    <video id="plVideo" playsinline preload="auto"></video>
+    <div class="pl-bar">
+      <button type="button" class="pl-btn" id="plPlay" aria-label="Pause"><svg viewBox="0 0 14 14" id="plPlayIcon"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg><span class="lbl" id="plPlayLbl">Pause</span></button>
+      <div class="pl-seek" id="plSeek" role="slider" tabindex="0" aria-label="Video position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="plFill"></i></div>
+      <span class="pl-time" id="plTime">0:00 / 0:00</span>
+      <button type="button" class="pl-btn" id="plMute" aria-label="Mute" hidden><svg viewBox="0 0 14 14"><path d="M1 5h3l4-3v10L4 9H1z" fill="currentColor"/><path id="plWave" d="M10 4.5c1.2 1.4 1.2 3.6 0 5" stroke="currentColor" stroke-width="1.6" fill="none"/><path id="plX" d="M9.5 5l3.5 4M13 5l-3.5 4" stroke="currentColor" stroke-width="1.6" hidden/></svg><span class="lbl" id="plMuteLbl">Mute</span></button>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
