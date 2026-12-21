@@ -66,7 +66,7 @@ html[data-mode=dark][data-skin=color]{--acc:#8aa8ff;--accSoft:#1e2640;--side:#1b
 .looks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <nav id="switch" aria-label="Mockup screens">
-<a href="#welcome">Start here</a><a href="#board">Team lead's app</a><a href="#review">Before updates go out</a><a href="#attendee">Attendee's phone</a><a href="#parent">Parent's phone</a><a href="#host">Host's phone</a><a href="#signup">Sign-up</a>
+<a href="#welcome">Start here</a><a href="#board">Team lead's app</a><a href="#review">Before updates go out</a><a href="#attendee">Attendee's phone</a><a href="#parent">Parent's phone</a><a href="#host">Host's phone</a><a href="#emergency">Emergency phone</a><a href="#signup">Sign-up</a>
 </nav>
 <div class="looks shut"><button type="button" class="lkt" id="lkt" aria-expanded="false">Look and layout</button><div class="lk" role="group" aria-label="Try a layout"><span class="mute">Layout</span><button type="button" data-layout="side" aria-pressed="true">Side menu</button><button type="button" data-layout="top" aria-pressed="false">Top tabs</button><button type="button" data-layout="tiles" aria-pressed="false">Home tiles</button></div>
 <div class="lk" role="group" aria-label="Light or dark"><span class="mute">Mode</span><button type="button" data-md="light" aria-pressed="true">Light</button><button type="button" data-md="dark" aria-pressed="false">Dark</button><button type="button" data-md="auto" aria-pressed="false">Match device</button></div>
@@ -144,8 +144,9 @@ html.on-welcome #s-welcome{padding-top:var(--swh,52px)}
   <li><div class="w-was"><span class="prob">Everyone hears a different story</span> because the update went out in five group chats.</div><div class="w-now"><b>With the app</b>Before anything is sent, you see every person a change touches and read each message. Updates wait 10 seconds so you can undo.</div><button type="button" data-tour="2">Show me</button></li>
   <li><div class="w-was"><span class="prob">A volunteer gets sick</span> and nobody knows everything they were covering.</div><div class="w-now"><b>With the app</b>Report someone sick lists everything they were doing that weekend and suggests who covers each part.</div><button type="button" data-tour="6">Show me</button></li>
   <li><div class="w-was"><span class="prob">Parents find out late</span> when something comes up with their kid.</div><div class="w-now"><b>With the app</b>Each family gets a page from the check-in text. Both parents get every update, and if it isn't seen within 3 minutes, someone calls.</div><button type="button" data-tour="7">Show me</button></li>
-  <li><div class="w-was"><span class="prob">Lunch for 800 backs up</span> in one room while the crew guesses at table setups.</div><div class="w-now"><b>With the app</b>Groups eat in different spaces sized to fit, and the setup crew gets a seat diagram for every room.</div><button type="button" data-tour="8">Show me</button></li>
-  <li><div class="w-was"><span class="prob">Nobody's sure where to be</span> once the schedule changes for rain.</div><div class="w-now"><b>With the app</b>Each team sees the whole day next to its own schedule, and attendees see what's happening now and what's next.</div><button type="button" data-tour="10">Show me</button></li>
+  <li><div class="w-was"><span class="prob">A real emergency hits</span> and nobody knows which exit to use or who's still inside.</div><div class="w-now"><b>With the app</b>Each phone shows the closest exit from the room they're in and where to meet. People mark themselves and others safe, and leads see who's still missing.</div><button type="button" data-tour="8">Show me</button></li>
+  <li><div class="w-was"><span class="prob">Lunch for 800 backs up</span> in one room while the crew guesses at table setups.</div><div class="w-now"><b>With the app</b>Groups eat in different spaces sized to fit, and the setup crew gets a seat diagram for every room.</div><button type="button" data-tour="10">Show me</button></li>
+  <li><div class="w-was"><span class="prob">Nobody's sure where to be</span> once the schedule changes for rain.</div><div class="w-now"><b>With the app</b>Each team sees the whole day next to its own schedule, and attendees see what's happening now and what's next.</div><button type="button" data-tour="12">Show me</button></li>
  </ul>
 
  <h2>Getting around the mockup</h2>
@@ -463,7 +464,7 @@ html[data-mode=dark][data-skin=sign] .rail button[aria-current]{color:#fff}</sty
 <div class="app">
  <aside class="rail" aria-label="Areas"><div class="ev"><div class="evtop"><b>ATR</b><button type="button" id="collapse" aria-label="Collapse the menu" title="Collapse the menu">«</button></div><span>June, about 800 coming</span></div><button type="button" id="expand" aria-label="Open the menu" title="Open the menu">»</button><div id="rail"></div></aside>
  <div class="pane">
-  <div class="bar"><label class="teampick"><span class="sm mute">Viewing as</span><select id="team" aria-label="Viewing as"></select></label><input type="search" id="find" placeholder="Find a person, place or car" aria-label="Find a person, place or car"><span class="sp"></span><button type="button" id="modeBtn" aria-label="Switch to dark mode">Dark</button><button type="button" id="annBtn">Send an announcement</button><button type="button" class="warn" id="sickBtn">Report someone sick</button></div>
+  <div class="bar"><label class="teampick"><span class="sm mute">Viewing as</span><select id="team" aria-label="Viewing as"></select></label><input type="search" id="find" placeholder="Find a person, place or car" aria-label="Find a person, place or car"><span class="sp"></span><button type="button" id="modeBtn" aria-label="Switch to dark mode">Dark</button><button type="button" id="annBtn">Send an announcement</button><button type="button" class="warn" id="sickBtn">Report someone sick</button><button type="button" class="emgbtn" id="emgBtn" title="Start or report an emergency"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>Emergency</button></div>
   <div class="body" id="view" tabindex="-1"></div>
  </div>
 </div>
@@ -550,6 +551,50 @@ html[data-mode=dark][data-skin=sign] .rail button[aria-current]{color:#fff}</sty
 <section class="screen" id="s-host"><div class="phonewrap">
  <div class="phone" id="hostP"></div>
  <p class="sample">Sample host who is also lending a car.</p>
+</div></section>
+
+<!-- ============================ EMERGENCY PHONE ============================ -->
+<style>
+.em-top{background:var(--red);color:#fff;padding:14px 18px 16px}
+.em-top small{display:block;font-size:13px;opacity:.9;margin-bottom:2px}
+.em-top h2{color:#fff;font-size:22px;line-height:1.2}
+.em-top p{font-size:14px;margin-top:6px;opacity:.95}
+.em-where{margin:12px 14px 4px;display:flex;flex-direction:column;gap:4px}
+.em-where label{font-size:13px;color:var(--mute)}
+.em-where select{min-height:40px;padding:6px 10px;font-weight:700}
+.em-map{margin:8px 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--card);padding:6px}
+.em-map svg{display:block;width:100%;height:auto}
+.em-steps{margin:6px 14px 10px;padding:0;list-style:none;counter-reset:s}
+.em-steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4}
+.em-steps li:before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;display:grid;place-items:center}
+.em-kid{margin:0 14px 8px;padding:10px 12px;border-radius:var(--r);background:var(--redSoft);font-size:14px}
+.em-dock .help{border-color:var(--red);color:var(--red)}
+.em-list{display:flex;flex-direction:column;gap:2px;margin:6px 0}
+.em-list label{display:flex;gap:10px;align-items:center;padding:6px 2px;font-size:15px}
+.em-list input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+.em-list .ok{color:var(--mute);font-size:14px}
+.emgbtn{border-color:var(--red);color:var(--red);display:inline-flex;align-items:center;gap:6px}
+.emgbtn svg{width:16px;height:16px}
+.emlive{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--red);color:#fff;border-radius:var(--r);padding:12px 16px;margin-bottom:18px}
+.emlive b{display:block;font-size:20px}.emlive .sp{flex:1}
+.emlive button{background:#fff;color:#a01818;border-color:#fff}
+.emcount .big{font-size:56px;font-weight:700;line-height:1;display:block;font-family:var(--head)}
+.emcount>span{color:var(--mute)}.emcount .big{color:var(--ink)}
+.emareas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.emareas div{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column}
+.emopt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.emopt input{width:auto;min-height:0;margin-top:5px;accent-color:var(--red)}
+.emopt>span{display:flex;flex-direction:column}
+.holdbtn{position:relative;overflow:hidden;min-width:min(300px,62vw);background:var(--red);border-color:var(--red);color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+.holdbtn i{position:absolute;inset:0 auto 0 0;width:0;background:rgb(0 0 0/.3);transition:width .1s linear}
+.holdbtn span{position:relative}
+.holdbtn:disabled{background:var(--side);color:var(--mute);border-color:var(--rule);cursor:not-allowed}
+</style>
+<section class="screen" id="s-emergency"><div class="phonewrap">
+ <div class="seg" role="group" aria-label="What kind of emergency" id="emgType"><button type="button" data-et="fire" aria-pressed="true">Fire</button><button type="button" data-et="lock" aria-pressed="false">Lockdown</button><button type="button" data-et="weather" aria-pressed="false">Severe weather</button></div>
+ <div class="seg" role="group" aria-label="Whose phone" id="emgRole"><button type="button" data-er="att" aria-pressed="true">Attendee</button><button type="button" data-er="parent" aria-pressed="false">Parent</button><button type="button" data-er="lead" aria-pressed="false">Room leader</button></div>
+ <div class="phone" id="emgP"></div>
+ <p class="sample">Sample alert. Change the room to see a different exit route.</p>
 </div></section>
 
 <!-- ============================ SIGN-UP ============================ -->
@@ -727,23 +772,23 @@ const AREAS=[
  ['sched','Schedule','#5b6ee1',()=>0,'Three days, every room'],['food','Food and meals','#e07a2e',()=>0,'Menus, diets and meal waves'],['layouts','Room layouts','#2e9a5c',()=>0,'Setup diagrams for every room'],['building','Building map','#7a6a58',()=>0,'Floors, wings and rooms'],['places','Rooms and parking','#7a6a58',()=>S.parking.filter(p=>p.used/p.cap>.95).length,'Spaces, lots and who uses them'],
  ['crews','Crews and volunteers','#2e9a5c',()=>S.crews.filter(c=>c.have<c.need).length,'Setup, meals, cleanup, teardown'],['kids','Childcare','#e85d9a',()=>S.kids.filter(k=>k.staff.length*k.ratio<k.kids).length,'Rooms by age and helpers'],['people','Everyone','#6b7280',()=>0,'Each person\u2019s plan'],
  ['homes','Host homes','#2d6fd8',()=>S.waiting.length,'Guests and host families'],['hotels','Hotels','#2d6fd8',()=>0,'Room blocks and roommates'],['rentals','Rental cars','#0f8b8d',()=>S.rentals.filter(r=>r.st==='none').length,'Who picks up, who rides'],['lent','Lent cars','#0f8b8d',()=>S.lent.filter(r=>r.st!=='ok').length,'Members\u2019 cars and drivers'],['rides','Rides','#0f8b8d',()=>S.rides.filter(r=>!r.driver).length,'Airport pickups'],
- ['safety','Safety and health','#d64545',()=>S.sick.length,'Sick, first aid, emergencies'],['weather','Weather plan','#4b9fd5',()=>S.rain?0:1,'Rain and heat plans'],
+ ['safety','Safety and health','#d64545',()=>S.sick.length,'Sick, first aid, emergencies'],['emergency','Emergency','#b3261e',()=>S.emg?1:0,'Evacuation, lockdown, head count'],['weather','Weather plan','#4b9fd5',()=>S.rain?0:1,'Rain and heat plans'],
  ['tasks','Checklists and budget','#6b7280',()=>S.tasks.filter(t=>!t[4]&&t[0]==='Before').length,'Before, during and after'],
  ['foodhome','Food team today','#e07a2e',()=>0,''],['techhome','Tech team today','#5b6ee1',()=>S.tech.filter(t=>!t.ok).length,''],['crewhome','Crew today','#2e9a5c',()=>0,''],['kidshome','Childcare today','#e85d9a',()=>0,''],['parkhome','Parking today','#7a6a58',()=>S.parking.filter(p=>p.used/p.cap>.95&&!S.fixed.lotb).length,''],['praisehome','Praise today','#9b5de5',()=>Object.values(S.lyricsSent).filter(x=>!x).length,''],['hosphome','Hospitality today','#e0679b',()=>0,'']];
 const A=k=>AREAS.find(a=>a[0]===k);
 const areaColor=k=>A(k)[2];
-const GROUPS=[['Today',['today','messages']],['The program',['sched','food','places','layouts','building']],['People',['crews','kids','people']],['Stay and travel',['homes','hotels','rentals','lent','rides']],['Keeping safe',['safety','weather']],['Getting it done',['tasks']]];
+const GROUPS=[['Today',['today','messages']],['The program',['sched','food','places','layouts','building']],['People',['crews','kids','people']],['Stay and travel',['homes','hotels','rentals','lent','rides']],['Keeping safe',['safety','emergency','weather']],['Getting it done',['tasks']]];
 const TEAMS={
  lead:{name:'Event leads',home:'today',groups:GROUPS},
- food:{name:'Food team',home:'foodhome',groups:[['Today',['foodhome','messages']],['Food',['food','sched','layouts']],['Keeping safe',['safety']]]},
+ food:{name:'Food team',home:'foodhome',groups:[['Today',['foodhome','messages']],['Food',['food','sched','layouts']],['Keeping safe',['safety','emergency']]]},
  tech:{name:'Tech team',home:'techhome',groups:[['Today',['techhome','messages']],['The program',['sched','places','layouts']],['People',['crews']]]},
  crew:{name:'Setup and cleanup crew',home:'crewhome',groups:[['Today',['crewhome','messages','layouts','building']],['Work',['crews','sched','places']],['Getting it done',['tasks']]]},
- kids:{name:'Childcare team',home:'kidshome',groups:[['Today',['kidshome','messages']],['Kids',['kids','sched']],['Keeping safe',['safety']]]},
+ kids:{name:'Childcare team',home:'kidshome',groups:[['Today',['kidshome','messages']],['Kids',['kids','sched']],['Keeping safe',['safety','emergency']]]},
  parking:{name:'Parking team',home:'parkhome',groups:[['Today',['parkhome','messages']],['Places',['places','sched']]]},
  praise:{name:'Praise team',home:'praisehome',groups:[['Today',['praisehome','messages']],['The program',['sched']],['People',['crews']]]},
  hosp:{name:'Hospitality team',home:'hosphome',groups:[['Today',['hosphome','messages']],['The program',['sched','places','building']],['People',['people','kids']]]},
  travel:{name:'Housing and travel team',home:'today',groups:[['Today',['today','messages']],['Stay and travel',['homes','hotels','rentals','lent','rides']],['People',['people']]]},
- safety:{name:'Safety team',home:'safety',groups:[['Today',['safety','messages']],['Safety',['weather']],['People',['kids','people']]]}};
+ safety:{name:'Safety team',home:'safety',groups:[['Today',['safety','emergency','messages']],['Safety',['weather']],['People',['kids','people']]]}};
 $('team').innerHTML=Object.entries(TEAMS).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join('');
 $('team').onchange=e=>{S.team=e.target.value;S.schedFor=null;S.openG=new Set();S.view=S.layout==='tiles'?'home':TEAMS[S.team].home;S.sel=null;render()};
 S.team='lead';S.layout='side';
@@ -1306,7 +1351,7 @@ async function downloadPNG(rid,lid){const room=roomById(rid),L=room.layouts.find
   await dl.save({filename:`${room.name} - ${L.name}.png`,data:blob});toast('Diagram saved')}catch(err){if(err&&err.code==='declined')return;toast('Couldn\u2019t save the diagram. Try again.')}}
 S.dl=false;(async()=>{try{if(self.claude?.use){const d=await claude.use('downloads');if(d){S.dl=true;render()}}}catch(e){}})();
 /* icons for the collapsed menu */
-const IC={today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+const IC={emergency:'<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/>',today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  messages:'<path d="M4 5h16v11H9l-5 4z"/>',sched:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
  food:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 3-3 7h3v11"/>',places:'<path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
  layouts:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h10v9M13 3v5"/>',crews:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 20c0-2.6 1.3-4.6 3-5 2 .4 4 2.4 4 5"/>',
@@ -1732,7 +1777,7 @@ document.querySelector('.looks').onclick=e=>{const md=e.target.closest('[data-md
 function layout(k){S.layout=k;if(k==='tiles')S.view='home';else if(S.view==='home')S.view=TEAMS[S.team].home;document.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layout===k));render();try{localStorage.setItem('atr-layout',k)}catch(e){}}
 try{const k=localStorage.getItem('atr-layout');if(k)layout(k)}catch(e){}
 try{const k=localStorage.getItem('atr-skin');if(k)skin(k)}catch(e){}
-const SCR=['welcome','board','review','attendee','parent','host','signup'];
+const SCR=['welcome','board','review','attendee','parent','host','emergency','signup'];
 try{if(self!==top&&location.hash)document.body.classList.add('embedded')}catch(e){document.body.classList.add('embedded')}
 function route(){const h=location.hash.slice(1),k=SCR.includes(h)?h:(h?'board':'welcome');
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+k));
@@ -1785,7 +1830,144 @@ addEventListener('hashchange',()=>setTimeout(cmDraw,0));
 const _render0=render;render=function(){_render0();if(CM.list.length)setTimeout(cmDraw,0)};
 cmLoad();
 
-render();drawStand();drawAtt();drawParent();drawHost();drawReg();route();
+/* ================= emergency ================= */
+const MEET={A:'North lawn, by the flagpole',B:'East lot, by the white tent'};
+const EROOMS={
+ wa:{n:'Workshop A',fl:'2nd floor, east side',st:[240,118],stairs:'east stairs',out:'Go out door E2 at the end of the gym hallway.',meet:'A',route:[[240,118],[257,141],[276,141],[276,20],[214,20]],inner:[[240,118],[146,141]]},
+ main:{n:'Main hall',fl:'1st floor, west side',st:[85,92],out:'Go out door N1 at the back of the hall.',meet:'A',route:[[85,92],[85,40],[85,20]],inner:[[85,92],[146,92]]},
+ wb:{n:'Workshop B',fl:'2nd floor, west side',st:[40,58],stairs:'west stairs',out:'Go out door N1, right next to the stairs.',meet:'A',route:[[40,58],[70,44],[85,40],[85,20]],inner:[[40,58],[146,70]]},
+ dining:{n:'Dining hall',fl:'1st floor, north side',st:[200,78],out:'Go out door E1 by the kitchen.',meet:'A',route:[[200,78],[257,78],[276,78],[276,20],[214,20]],inner:[[200,78],[146,78]]},
+ gym:{n:'Gym',fl:'1st floor, east side',st:[200,140],out:'Go out door E2 at the end of the gym.',meet:'A',route:[[200,140],[257,141],[276,141],[276,20],[214,20]],inner:[[200,140],[146,140]]},
+ kids:{n:'Kids wing',fl:'1st floor, south side',st:[85,172],out:'Go out door S1 by the toddler room.',meet:'B',route:[[85,172],[85,207],[85,226],[300,226],[300,198]],inner:[[85,172],[146,172]]}};
+const EMT={
+ fire:{name:'Fire or smoke',short:'Fire evacuation',title:'Fire alarm. Leave the building now.',how:'Everyone leaves by the closest exit and goes to their meeting area.',msg:'Fire alarm. Leave the building now by the closest exit. Your page shows your route and where to meet.',done:'I\u2019m at the meeting area'},
+ lock:{name:'Lockdown',short:'Lockdown',title:'Lockdown. Stay where you are.',how:'Everyone stays in the room they\u2019re in, locks or blocks the door, and waits for the all clear.',msg:'Lockdown. Stay in the room you\u2019re in. Lock or block the door, turn off the lights and silence your phone. Wait for the all clear on this page.',done:'I\u2019m safe where I am'},
+ weather:{name:'Severe weather',short:'Severe weather',title:'Severe weather. Move inside now.',how:'Everyone outside comes in and moves to the first floor hallways, away from windows.',msg:'Severe weather. Come inside now and move to the first floor hallways, away from windows.',done:'I\u2019m inside and safe'},
+ quake:{name:'Earthquake',short:'Earthquake',title:'Earthquake. Drop, cover, hold on.',how:'Drop, cover and hold on. When the shaking stops, everyone leaves by the closest exit and goes to their meeting area.',msg:'Earthquake. Drop, cover and hold on. When the shaking stops, leave by the closest exit and go to your meeting area.',done:'I\u2019m at the meeting area'}};
+const EM={type:'fire',role:'att',room:'wa',st:null,with:{},help:null};
+function emSteps(t,role,r){const m=`meeting area ${r.meet}, ${MEET[r.meet]}`;const out=t==='fire'||t==='quake';
+ if(out){const pre=t==='quake'?['Drop, cover and hold on until the shaking stops.']:[];
+  if(role==='parent')return[...pre,`Get yourself out first. ${r.stairs?`Take the ${r.stairs} down, not the elevator. `:''}${r.out}`,'Don\u2019t go back in for Ava. The toddler room team is taking every kid out door S1.','Meet her at meeting area B, East lot by the white tent. Kids are only released there, with your code 4821.'];
+  if(role==='lead')return[...pre,`Tell everyone in ${r.n} to leave now and point them to ${r.stairs?`the ${r.stairs}`:'the exit'}. ${r.out}`,'Go last. Check the restrooms and side rooms on your way out.','Close the door behind you. Don\u2019t lock it.',`At ${m}, check off your room below and report anyone missing right away.`];
+  return[...pre,'Leave your things and go now.',r.stairs?`Take the ${r.stairs} down. Don\u2019t use the elevator.`:null,r.out,`Walk to ${m}. Look for the Blue group sign.`].filter(Boolean)}
+ if(t==='lock'){if(role==='parent')return[`Stay in ${r.n}. Don\u2019t go to the kids wing.`,'The kids wing is locked down with Ava\u2019s teachers inside. You\u2019ll see updates about her here.','Silence your phone. Only open the door for the safety team or police.'];
+  if(role==='lead')return['Lock or block the door and turn off the lights.','Move everyone away from the door and windows, out of sight.',`Check off who\u2019s in ${r.n} below so we know where everyone is.`,'Only open the door for the safety team or police.'];
+  return[`Stay in ${r.n}. Don\u2019t go into the hallway.`,'Lock or block the door, turn off the lights and move away from it.','Silence your phone. Don\u2019t call or text unless you need help.','Only open the door for the safety team or police. This page will say when it\u2019s over.']}
+ const st=r.stairs?`Take the ${r.stairs} down to the first floor.`:null;
+ if(role==='parent')return['Kids are already in the kids wing hallway with their teachers. Don\u2019t go get Ava.',st,'Move to the closest first floor hallway, away from windows, and sit against the inside wall.'].filter(Boolean);
+ if(role==='lead')return[`Walk your room to the hallway shown on the map. ${st||''}`.trim(),'Keep everyone away from windows and glass doors.','Check off your room below once everyone is in the hallway.'];
+ return['If you\u2019re outside, come in through the closest door now.',st,'Go to the hallway shown on the map, away from windows and glass doors.','Sit against the inside wall and wait for the all clear on this page.'].filter(Boolean)}
+function emMap(t,r,rk){const out=t==='fire'||t==='quake',w=t==='weather',pts=out?r.route:w?r.inner:[];
+ const rm=(k,x,y,wd,h,l)=>`<rect x="${x}" y="${y}" width="${wd}" height="${h}" rx="3" fill="${rk===k?'color-mix(in srgb,var(--red) 16%,transparent)':'var(--side)'}" stroke="${rk===k?'var(--red)':'var(--rule)'}" stroke-width="${rk===k?2:1}"/><text x="${x+wd/2}" y="${y+h/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${l}</text>`;
+ const up=r.stairs;
+ return `<svg viewBox="0 0 340 240" role="img" aria-label="Map from ${esc(r.n)} to ${out?'meeting area '+r.meet:w?'the inner hallway':'your room'}">
+ <defs><marker id="emArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>
+ <rect x="20" y="4" width="250" height="28" rx="6" fill="color-mix(in srgb,#2e9a5c 18%,transparent)" stroke="#2e9a5c" stroke-width="${out&&r.meet==='A'?2:1}"/><text x="30" y="23" font-size="12" font-weight="700" fill="var(--ink)">A  North lawn</text>
+ <rect x="284" y="110" width="50" height="92" rx="6" fill="color-mix(in srgb,#3f6ad8 16%,transparent)" stroke="#3f6ad8" stroke-width="${out&&r.meet==='B'?2:1}"/><text x="309" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">B</text><text x="309" y="150" text-anchor="middle" font-size="10" fill="var(--mute)">East lot</text>
+ <rect x="20" y="40" width="240" height="170" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
+ ${w?'<rect x="142" y="44" width="8" height="162" fill="color-mix(in srgb,var(--hl) 55%,transparent)"/>':''}
+ ${rm('main',28,48,108,84,'Main hall')}${rm('dining',156,48,98,60,'Dining hall')}${rm('gym',156,114,98,52,'Gym')}${rm('kids',28,138,108,66,'Kids wing')}${rm('lobby',156,172,98,32,'Lobby')}
+ <rect x="232" y="108" width="18" height="20" rx="2" fill="${up&&rk==='wa'?'var(--red)':'var(--rule)'}"/><text x="241" y="104" text-anchor="middle" font-size="9" fill="var(--mute)">stairs</text>
+ <rect x="32" y="50" width="16" height="16" rx="2" fill="${up&&rk==='wb'?'var(--red)':'var(--rule)'}"/>
+ ${[['N1',75,37,20,6],['E1',257,69,6,18],['E2',257,132,6,18],['S1',75,207,20,6]].map(([l,x,y,wd,h])=>`<rect x="${x}" y="${y}" width="${wd}" height="${h}" fill="#2e9a5c"/><text x="${x+wd/2+(wd<10?12:0)}" y="${y+(wd<10?h/2+3:h+12)}" text-anchor="middle" font-size="9" font-weight="700" fill="#2e9a5c">${l}</text>`).join('')}
+ ${pts.length?`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#emArr)"/>`:''}
+ <circle cx="${r.st[0]}" cy="${r.st[1]}" r="9" fill="var(--red)" opacity=".25"/><circle cx="${r.st[0]}" cy="${r.st[1]}" r="5" fill="var(--red)" stroke="#fff" stroke-width="1.5"/>
+ <text x="${r.st[0]+(r.st[0]>200?-12:12)}" y="${r.st[1]-10}" text-anchor="${r.st[0]>200?'end':'start'}" font-size="10" font-weight="700" fill="var(--red)">You</text></svg>${up?`<p class="sm mute" style="margin:4px 6px 2px">You’re upstairs in ${esc(r.n)}. The route starts at the ${esc(r.stairs)}.</p>`:''}`}
+const EWITH={att:[['Sam Choi','Staying with you at the Kim home'],['Peter Han','Staying with you at the Kim home'],['Paul Kim','Your host']],parent:[['Hana Kim','Ava\u2019s other parent']],lead:[['Daniel Park',''],['Mia Shin',''],['Kevin Wu',''],['Joy Park',''],['Rosa Ortiz',''],['Tom Lee','']]};
+function drawEmg(){const t=EM.type,r=EROOMS[EM.room],T=EMT[t],out=t==='fire'||t==='quake';
+ const steps=emSteps(t,EM.role,r);
+ const safeAt=out?`meeting area ${r.meet}, ${MEET[r.meet].split(',')[0]}`:t==='lock'?r.n:'the first floor hallway';
+ let dock;
+ if(EM.help)dock=`<div class="answer"><b>Help is on the way.</b>The safety team can see you\u2019re in ${esc(r.n)} (${esc(r.fl)}) and why. Stay where you are if it\u2019s safe and keep this page open.</div><button type="button" data-emreset>Back</button>`;
+ else if(EM.st==='helpask')dock=`<div class="whats"><b>What\u2019s going on?</b>${['I can\u2019t use the stairs','Someone is hurt','I can\u2019t find someone','I\u2019m trapped or blocked'].map(x=>`<button type="button" data-emhelp="${esc(x)}">${esc(x)}</button>`).join('')}</div><button type="button" class="link" data-emreset>Cancel</button>`;
+ else if(EM.st==='safe'){const L=EWITH[EM.role];dock=`<div class="answer"><b>You\u2019re marked safe${out?' at ':' in '}${esc(safeAt)}, 10:46 AM.</b>${EM.role==='lead'?`Check off everyone from ${esc(r.n)} who\u2019s with you.`:'Anyone with you? Mark them too so nobody goes looking for them.'}</div>
+  ${EM.role==='parent'?'<div class="em-kid"><b>Ava Kim</b> was marked safe by Ruth Han, toddler room lead, at 10:45 AM.</div>':''}
+  <div class="em-list">${L.map(([n,s],i)=>`<label><input type="checkbox" data-emw="${i}" ${EM.with[i]?'checked':''}><span><b>${esc(n)}</b>${s?` <span class="ok">${esc(s)}</span>`:''}</span></label>`).join('')}${EM.role==='lead'?'<span class="ok">and 18 more from your room roster</span>':''}</div>
+  <button type="button" class="main" data-emmark>Mark ${Object.values(EM.with).filter(Boolean).length||''} safe</button>`}
+ else if(EM.st==='marked'){const n=Object.values(EM.with).filter(Boolean).length;dock=`<div class="answer"><b>Thanks. You${n?` and ${n} other${n>1?'s':''} are`:'\u2019re'} marked safe.</b>Stay ${out?'at the meeting area':'where you are'} until this page says it\u2019s over. We\u2019ll text you too.</div><button type="button" class="link" data-emreset>Start over (demo)</button>`}
+ else dock=`<button type="button" class="main" data-emsafe>${esc(T.done)}</button><button type="button" class="help" data-emhelpask>I need help</button>`;
+ $('emgP').innerHTML=`<div class="status"><span>10:43</span><span>atr.events</span></div>
+ <div class="em-top"><small>Emergency alert from the ATR safety team, 10:42 AM. This is not a drill.</small><h2>${esc(T.title)}</h2></div>
+ <div class="em-where"><label for="emRoom">${t==='lock'?'You\u2019re in':'Starting from'} (from your schedule, change it if you\u2019re somewhere else)</label><select id="emRoom">${Object.entries(EROOMS).map(([k,x])=>`<option value="${k}" ${k===EM.room?'selected':''}>${esc(x.n)}, ${esc(x.fl)}</option>`).join('')}</select></div>
+ <div class="em-map">${emMap(t,r,EM.room)}</div>
+ ${EM.role==='parent'&&out?'<div class="em-kid"><b>Ava is with the toddler room team.</b> They\u2019re walking every kid to meeting area B. You\u2019ll see here when she\u2019s marked safe.</div>':''}
+ <ol class="em-steps">${steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>
+ <div class="dock em-dock">${dock}</div>`;
+ $('emRoom').onchange=e=>{EM.room=e.target.value;drawEmg()};}
+document.getElementById('s-emergency').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.et){EM.type=b.dataset.et;EM.st=null;EM.help=null;document.querySelectorAll('[data-et]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEmg();return}
+ if(b.dataset.er){EM.role=b.dataset.er;EM.st=null;EM.help=null;EM.with={};if(b.dataset.er==='lead')EM.room='wa';document.querySelectorAll('[data-er]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEmg();return}
+ if('emsafe' in b.dataset){EM.st='safe';drawEmg();return}
+ if('emhelpask' in b.dataset){EM.st='helpask';drawEmg();return}
+ if(b.dataset.emhelp){EM.help=b.dataset.emhelp;drawEmg();return}
+ if('emmark' in b.dataset){EM.st='marked';drawEmg();return}
+ if('emreset' in b.dataset){EM.st=null;EM.help=null;EM.with={};drawEmg();return}});
+document.getElementById('s-emergency').addEventListener('change',e=>{const c=e.target.closest('[data-emw]');if(c){EM.with[c.dataset.emw]=c.checked;const m=document.querySelector('[data-emmark]');if(m){const n=Object.values(EM.with).filter(Boolean).length;m.textContent=n?`Mark ${n} safe`:'Mark safe'}}});
+
+/* lead side: start (hard to trigger), notify leads, head count */
+const ELEADS=[['Dave Lim','Senior pastor'],['Hannah Oh','Event director'],['Jon Scott','Event lead'],['Ruth Han','Safety lead']];
+const canStart=()=>['lead','safety'].includes(S.team);
+const EMISS=[['Joel Lim','Workshop B',3],['Mia Shin','Main hall',2],['Caleb Yoo','Gym',4],['Erin Moon','Dining hall',1],['Nate Kwon','Workshop A',5],['Lily Cho','Main hall',6],['Owen Baek','Lobby',2]];
+const EHELP=[['Grace Lee','Workshop A, 2nd floor','Can\u2019t use the stairs','10:44 AM',4],['Kevin Wu','Gym','Someone is hurt: twisted ankle by door E2','10:45 AM',6]];
+const EROOMCLR=[['Main hall','Dan Cho',1],['Workshop A','Paul Kim',2],['Workshop B','Sam Park',4],['Dining hall','Ruth Han',1],['Gym','Eli Jung',3],['Kids wing','Ruth Han',2]];
+function emTick(){const e=S.emg;if(!e)return;e.tick=Math.min(e.tick+1,7);e.safe=Math.min(e.total-([9,6,4,3,2,1,0,0][e.tick]),Math.round(e.total*[.42,.66,.81,.9,.96,.985,.995,1][e.tick]));e.kids=Math.min(104,[61,82,96,101,104,104,104,104][e.tick])}
+V.emergency=()=>{const e=S.emg;
+ if(!e)return `${lede('Emergency',canStart()?'Start an alert in a real emergency, then watch the head count here.':'If you see an emergency, report it. The event leads and safety team decide whether to alert everyone.',canStart()?'<button type="button" class="warn" data-emgopen>Start an emergency alert</button>':'<button type="button" class="warn" data-emgopen>Report an emergency</button>')}
+ <div class="cols"><div>
+  <h2 style="margin:6px 0 8px">Where everyone goes</h2>
+  <table class="tbl"><thead><tr><th>Room</th><th>Closest exit</th><th>Meeting area</th></tr></thead><tbody>${Object.values(EROOMS).map(r=>`<tr><td>${esc(r.n)}<div class="sm mute">${esc(r.fl)}</div></td><td>${esc(r.out.replace(/^Go out /,'').replace(/\.$/,''))}${r.stairs?`<div class="sm mute">via the ${esc(r.stairs)}</div>`:''}</td><td><b>${r.meet}</b> ${esc(MEET[r.meet])}</td></tr>`).join('')}</tbody></table>
+  <p class="sm mute" style="margin-top:8px">Kids and childcare volunteers always go to B so parents know where to find them.</p></div>
+ <div class="col"><div class="panel"><b>How starting an alert works</b><span>Only event leads and the safety team can start one. You pick what\u2019s happening, then press and hold the send button for 3 seconds so it can\u2019t go out by accident.</span><span>The moment it goes out, every event lead gets a push notification with who started it, so a mistake gets caught in seconds.</span><span class="mute sm">Everyone else can report an emergency. That reaches the leads and safety team only.</span></div>
+ <div class="panel"><b>Room leaders</b>${EROOMCLR.map(([r,n])=>`<span>${esc(r)}: ${esc(n)}</span>`).join('')}</div>
+ <button type="button" data-emgopen="drill">Run a drill</button></div></div>`;
+ const T=EMT[e.type],out=e.type==='fire'||e.type==='quake',pct=e.safe/e.total,miss=EMISS.filter(m=>m[2]>e.tick),help=EHELP.filter(h=>h[4]>e.tick),mins=e.tick+1;
+ return `<div class="emlive"><div><b>${e.drill?'DRILL: ':''}${esc(T.short)}</b><span>Started 10:42 AM by ${esc(e.by)}. ${mins} minute${mins>1?'s':''} ago.</span></div><span class="sp"></span><button type="button" data-emgupd>Send an update</button><button type="button" data-emgend>All clear</button></div>
+ <div class="cols"><div>
+  <div class="emcount"><span class="big">${e.safe.toLocaleString()}</span><span>of ${e.total.toLocaleString()} people ${out?'at a meeting area':'marked safe'}</span>${meter('',e.safe,e.total,pct<.9)}</div>
+  <div class="emareas">${out?`<div><b>A, North lawn</b><span>${(e.safe-e.kids-30).toLocaleString()} adults and teens</span></div><div><b>B, East lot</b><span>${e.kids} of 104 kids, ${Math.min(30,8+e.tick*4)} childcare volunteers</span></div>`:`<div><b>Marked safe in place</b><span>${(e.safe-e.kids).toLocaleString()} people</span></div><div><b>Kids wing</b><span>${e.kids} of 104 kids checked off by teachers</span></div>`}</div>
+  <h2 style="margin:18px 0 6px">Needs help ${help.length?`<span class="n" style="color:var(--red)">${help.length}</span>`:''}</h2>
+  ${help.length?`<ul class="todo">${help.map(h=>`<li><div><span class="tagline">${esc(h[1])}</span><h3>${esc(h[0])}: ${esc(h[2])}</h3><p>Asked at ${esc(h[3])}</p></div><button type="button" data-emgsend="${esc(h[0])}">Send someone</button></li>`).join('')}</ul>`:'<p class="mute">Nobody right now.</p>'}
+  <h2 style="margin:18px 0 6px">Not marked yet</h2>
+  ${miss.length?`<p class="sm mute" style="margin-bottom:6px">Last known room comes from their schedule and check-in.</p><ul class="todo">${miss.map(m=>`<li><div><span class="tagline">Last known: ${esc(m[1])}</span><h3>${esc(m[0])}</h3></div><button type="button" data-emgcall="${esc(m[0])}">Call</button></li>`).join('')}</ul>${e.total-e.safe>miss.length?`<p class="sm mute">and ${(e.total-e.safe-miss.length).toLocaleString()} more who may still be walking out</p>`:''}`:'<p><mark>Everyone is accounted for.</mark></p>'}
+ </div><div class="col">
+  <div class="panel"><b>Event leads notified</b>${ELEADS.map(([n,r],i)=>`<span>${esc(n)}, ${esc(r)} <span class="sm mute">${i<=e.tick+1?'seen':'sent'}</span></span>`).join('')}<span class="sm mute">Sent as a push notification the moment the alert went out.</span></div>
+  <div class="panel"><b>Rooms cleared by room leaders</b>${EROOMCLR.map(([r,n,t])=>`<span>${t<=e.tick?'\u2713 ':''}${esc(r)} <span class="sm mute">${t<=e.tick?`by ${esc(n)}`:'not yet'}</span></span>`).join('')}</div>
+  <div class="panel"><b>What everyone was told</b><span>${esc(T.msg)}</span><span class="sm mute">Each phone also shows the route from the room they\u2019re in.</span></div>
+  <button type="button" data-emgtick ${e.tick>=7?'disabled':''}>Demo: one minute later</button>
+  ${e.tick<1?'<button type="button" class="link" data-emgmistake>This was a mistake, cancel the alert</button>':''}
+ </div></div>`};
+function openEmergency(drill){const d=$('drawer');let t=null,held=0,timer=null;const lead=canStart();
+ const draw=()=>{const T=t&&EMT[t];
+  d.innerHTML=`<div class="rv"><header><h2>${lead?(drill?'Run an emergency drill':'Start an emergency alert'):'Report an emergency'}</h2><p>${lead?'Call 911 first if anyone is in danger. This app doesn\u2019t call them.':'This goes to the event leads and safety team only. They decide whether to alert everyone. Call 911 first if anyone is in danger.'}</p></header>
+  <div class="scroll"><div class="fix"><b>What\u2019s happening?</b>${Object.entries(EMT).map(([k,x])=>`<label class="emopt"><input type="radio" name="emt" value="${k}" ${t===k?'checked':''}><span><b>${esc(x.name)}</b><span class="sm mute">${esc(x.how)}</span></span></label>`).join('')}</div>
+  ${T&&lead?`<div class="fix"><span class="what">What everyone\u2019s phone will say${drill?', marked as a drill':''}</span><div class="bubble">${drill?'DRILL. ':''}${esc(T.msg)}</div>
+   <span class="what">Who gets it: everyone checked in today (812), every volunteer, and host families on site. Parents of kids in childcare get the parent version.</span>
+   <span class="what">Every event lead also gets a push notification right away saying you started it.</span>
+   <span class="what">Emergency alerts skip the 10 second wait and go out as text, push and on everyone\u2019s page at once.</span></div>`:''}
+  ${T&&!lead?`<div class="fix"><label class="fld" style="display:flex;flex-direction:column;gap:6px"><b>Where?</b><select id="emWhere">${Object.values(EROOMS).map(r=>`<option>${esc(r.n)}</option>`).join('')}<option>Outside</option></select></label><label class="fld" style="display:flex;flex-direction:column;gap:6px"><b>Anything they should know?</b><textarea rows="2" placeholder="Smoke coming from the kitchen"></textarea></label></div>`:''}
+  </div>
+  <footer><button type="button" data-x>Cancel</button><span class="sp"></span>${lead?`<button type="button" class="holdbtn" data-hold ${t?'':'disabled'}><i></i><span>${t?(drill?'Press and hold to start the drill':'Press and hold to send to everyone'):'Pick what\u2019s happening first'}</span></button>`:`<button type="button" class="main" data-rep ${t?'':'disabled'}>Send to event leads</button>`}</footer></div>`;
+  d.querySelector('[data-x]').onclick=()=>{clearInterval(timer);closeAll()};
+  d.querySelectorAll('[name=emt]').forEach(x=>x.onchange=()=>{t=x.value;draw()});
+  const rep=d.querySelector('[data-rep]');if(rep)rep.onclick=()=>{closeAll();S.feed.unshift(['Just now',`Emergency reported (${EMT[t].name.toLowerCase()}) at ${d.querySelector('#emWhere')?.value||'unknown'}. Event leads and safety team notified.`]);render();toast('Sent to the event leads and safety team. They\u2019ll call you.')};
+  const h=d.querySelector('[data-hold]');if(h&&t){const bar=h.querySelector('i'),lbl=h.querySelector('span');
+   const stop=()=>{clearInterval(timer);if(held<30){held=0;bar.style.width='0';lbl.textContent=drill?'Press and hold to start the drill':'Press and hold to send to everyone'}};
+   const go_=e=>{e.preventDefault();try{e.pointerId!=null&&h.setPointerCapture(e.pointerId)}catch(_){}clearInterval(timer);held=0;timer=setInterval(()=>{held++;bar.style.width=(held/30*100)+'%';lbl.textContent=`Keep holding\u2026 ${Math.ceil((30-held)/10)}`;if(held>=30){clearInterval(timer);send()}},100)};
+   h.addEventListener('pointerdown',go_);h.addEventListener('pointerup',stop);h.addEventListener('pointercancel',stop);h.addEventListener('lostpointercapture',stop);h.addEventListener('contextmenu',e=>e.preventDefault());
+   h.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)go_(e)});h.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});h.onclick=e=>e.preventDefault()}};
+ const send=()=>{S.emg={type:t,drill:!!drill,by:S.team==='safety'?'Ruth Han, safety lead':'Jon Scott, event lead',tick:-1,total:812,safe:0,kids:0};emTick();closeAll();S.feed.unshift(['Just now',`${drill?'Drill':'Emergency'} alert sent: ${EMT[t].short.toLowerCase()}. Event leads notified.`]);go('emergency');toast(`${drill?'Drill':'Emergency'} alert sent to 812 people. Every event lead was notified.`)};
+ draw();d.classList.add('on');$('scrim').classList.add('on');}
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if('emgopen' in b.dataset){openEmergency(b.dataset.emgopen==='drill');return}
+ if('emgtick' in b.dataset){emTick();render();return}
+ if('emgend' in b.dataset){const d=S.emg.drill;S.emg=null;S.feed.unshift(['Just now',`All clear sent. ${d?'Drill':'Emergency'} ended.`]);render();toast('All clear sent to everyone.');return}
+ if('emgmistake' in b.dataset){S.emg=null;S.feed.unshift(['Just now','Alert cancelled as a mistake. Everyone got a correction.']);render();toast('Cancelled. Everyone got a correction: "Sorry, that alert was sent by mistake."');return}
+ if('emgupd' in b.dataset){toast('Update sent: "Stay at your meeting area. Don\u2019t go back inside yet."');return}
+ if(b.dataset.emgsend){toast(`Safety team sent to ${b.dataset.emgsend}.`);return}
+ if(b.dataset.emgcall){toast(`Calling ${b.dataset.emgcall}\u2026 (sample)`);return}});
+$('emgBtn').onclick=()=>{if(S.emg)go('emergency');else openEmergency(false)};
+
+render();drawStand();drawAtt();drawParent();drawHost();drawReg();drawEmg();route();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#reg input,#reg select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
@@ -1801,6 +1983,8 @@ const TOUR=[
  {scr:'host',sel:'#hostP .change',t:'Hosts answer right there',p:'Grace sees that one more guest is coming and can say yes or no. Hosts can back out of hosting or lending their car separately.'},
  {scr:'board',v:'today',sel:'#sickBtn',t:'Someone calls in sick',p:'One button. It lists everything they were doing this weekend, suggests who covers each part, then shows the same review of who hears what. Try it after the tour.'},
  {scr:'parent',sel:'#parentP .change',run:()=>document.querySelector('[data-pa="alert"]')?.click(),t:'Parents hear first',p:'Each family gets a page from the check-in text. When Ava is upset, her parents see it here and get a text. Both parents get every update, and if it isn\u2019t seen within 3 minutes, someone calls.'},
+ {scr:'emergency',sel:'#emgP .em-map',run:()=>{document.querySelector('[data-et="fire"]')?.click()},t:'In an emergency, everyone gets a route',p:'Each phone shows the closest exit from the room that person is in, based on their schedule, and where to meet. They tap once when they get there and can mark the people with them as safe too.'},
+ {scr:'board',v:'emergency',sel:'#emgBtn',t:'Hard to start by accident',p:'Only event leads and the safety team can start an alert, and it takes a 3 second press and hold. The moment it goes out, every event lead gets a push notification. Anyone else can report an emergency to the leads.'},
  {scr:'board',v:'layouts',sel:'#view .canvas',t:'Room setups the crew can follow',p:'The setup lead enters the headcount and table type and the room arranges itself. It flags tight walkways and blocked exits, and the crew sees the same diagram on their Today.'},
  {scr:'board',v:'food',sel:'#view .eatgrid',t:'Lunch without one long line',p:'Instead of eating in waves, groups eat in different spaces. Each space shows its seats and serving lines, so we know before June whether it fits.'},
  {scr:'board',v:'sched',sel:'#view .two',t:'Every team sees the whole day',p:'The full event schedule sits next to the team\u2019s own, with a line for right now. A rain plan or room swap updates both.'},
