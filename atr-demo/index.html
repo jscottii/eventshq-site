@@ -110,7 +110,8 @@ html[data-mode=dark][data-skin=color]{--acc:#8aa8ff;--accSoft:#1e2640;--side:#1b
  .w-fixes .w-now{grid-column:1}
  .w-fixes li>button{grid-column:2;grid-row:1 / span 2;align-self:center}
  .wl .w-how{grid-template-columns:repeat(2,minmax(0,1fr))}}
-body:has(#s-welcome.on) #switch{position:sticky;top:0;z-index:40}
+html.on-welcome #switch{position:fixed;top:0;left:0;right:0;z-index:40}
+html.on-welcome #s-welcome{padding-top:var(--swh,52px)}
 /* tour */
 .tspot{position:fixed;z-index:80;border-radius:10px;pointer-events:none;box-shadow:0 0 0 3px var(--hl),0 0 0 9999px rgb(30 24 18/.46);transition:top .25s,left .25s,width .25s,height .25s}
 .tcard{position:fixed;z-index:81;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:0 14px 40px rgb(30 20 10/.28);padding:16px 18px 14px}
@@ -1835,7 +1836,7 @@ function show(n){i=n;const s=TOUR[i];
  setTimeout(place,600)}
 function stop(){i=-1;spot?.remove();card?.remove();spot=card=null}
 function finish(){stop();history.replaceState(null,'','#board');dispatchEvent(new HashChangeEvent('hashchange'));try{go('today')}catch(e){}scrollTo(0,0)}
-const swh=()=>{const sw=document.getElementById('switch');if(sw)document.documentElement.style.setProperty('--swh',sw.offsetHeight+'px')};swh();addEventListener('resize',swh);addEventListener('resize',loop);addEventListener('scroll',loop,true);
+const swh=()=>{const sw=document.getElementById('switch');if(sw)document.documentElement.style.setProperty('--swh',sw.offsetHeight+'px')};const onW=()=>{const h=location.hash.slice(1);document.documentElement.classList.toggle('on-welcome',!h||h==='welcome');swh()};onW();addEventListener('hashchange',onW);addEventListener('resize',swh);addEventListener('resize',loop);addEventListener('scroll',loop,true);
 addEventListener('keydown',e=>{if(i<0)return;if(e.key==='Escape')stop();else if(e.key==='ArrowRight'&&!e.target.closest('input,textarea,select,[contenteditable=true]'))TOUR[i].end?finish():show(i+1);else if(e.key==='ArrowLeft'&&i>0&&!e.target.closest('input,textarea,select,[contenteditable=true]'))show(i-1)});
 addEventListener('hashchange',()=>{if(i>=0&&location.hash.slice(1)!==TOUR[i].scr)stop()});
 document.getElementById('s-welcome').addEventListener('click',e=>{const t=e.target.closest('[data-tour]');if(t){scrollTo(0,0);show(+t.dataset.tour);return}
