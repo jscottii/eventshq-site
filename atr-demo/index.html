@@ -76,6 +76,7 @@ html[data-mode=dark][data-skin=color]{--acc:#8aa8ff;--accSoft:#1e2640;--side:#1b
 <style>
 #s-welcome{background:var(--bg);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);min-height:calc(100vh - 50px)}
 .wl{max-width:900px;margin:0 auto;padding:44px 28px 80px;border-left:2px solid var(--margin)}
+
 .wl .w-kick{font-family:var(--hand);font-size:26px;color:var(--mute);transform:rotate(-1.5deg);display:inline-block;margin-bottom:6px}
 .wl h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;max-width:18ch;margin:0 0 16px}
 .wl .w-lead{font-size:18px;max-width:60ch;margin:0 0 10px}
@@ -97,6 +98,15 @@ html[data-mode=dark][data-skin=color]{--acc:#8aa8ff;--accSoft:#1e2640;--side:#1b
 .wl .w-how b{display:block;margin-bottom:4px}
 .wl .w-how span{color:var(--mute);font-size:15px}
 @media (max-width:700px){.wl{padding:28px 18px 60px;border-left:0}.w-fixes li{grid-template-columns:1fr;gap:8px}.w-fixes button{justify-self:start}}
+@media (min-width:1000px){.wl{max-width:1440px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;padding:0 40px 0 48px;align-items:start}
+ .w-left{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+ .w-right{padding:48px 0 96px;border-left:1px solid var(--rule);padding-left:44px}
+ .w-right h2:first-child{margin-top:0}
+ .wl h1{font-size:clamp(34px,3.6vw,50px)}
+ .w-fixes li{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;column-gap:24px}
+ .w-fixes .w-now{grid-column:1}
+ .w-fixes li>button{grid-column:2;grid-row:1 / span 2;align-self:center}
+ .wl .w-how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* tour */
 .tspot{position:fixed;z-index:80;border-radius:10px;pointer-events:none;box-shadow:0 0 0 3px var(--hl),0 0 0 9999px rgb(30 24 18/.46);transition:top .25s,left .25s,width .25s,height .25s}
 .tcard{position:fixed;z-index:81;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:0 14px 40px rgb(30 20 10/.28);padding:16px 18px 14px}
@@ -112,12 +122,15 @@ html[data-mode=dark][data-skin=color]{--acc:#8aa8ff;--accSoft:#1e2640;--side:#1b
 </style>
 <section class="screen" id="s-welcome">
 <div class="wl">
+ <div class="w-left">
  <span class="w-kick">A mockup for ATR, June 2027</span>
  <h1>One app that keeps every team, host family and attendee on the same page.</h1>
  <p class="w-lead">ATR brings about 800 people plus the families hosting them. Today a single change, like a sick volunteer or a host who backs out, gets passed along by text threads and phone calls, and someone always hears last.</p>
  <p class="w-lead mute">The app puts each change in one place, shows who it touches, and sends each person only their part. Nothing here is built yet. It's a clickable picture of what we'd build, with sample names and numbers.</p>
  <div class="w-go"><button type="button" class="main" data-tour="0">Take the 2 minute tour</button><button type="button" data-explore>Look around on my own</button></div>
  <span class="w-note">Tip: you can leave comments anywhere with the Comments button.</span>
+ </div>
+ <div class="w-right">
 
  <h2>What goes wrong now, and what the app does instead</h2>
  <p>These are the problems we keep running into. Tap Show me to jump to that part of the tour.</p>
@@ -137,6 +150,7 @@ html[data-mode=dark][data-skin=color]{--acc:#8aa8ff;--accSoft:#1e2640;--side:#1b
   <div><b>Phones</b><span>What attendees, parents and hosts see. No app or login, it opens from a text or email link.</span></div>
   <div><b>Before updates go out</b><span>The review screen that shows who a change reaches before it's sent.</span></div>
   <div><b>Comments</b><span>Pick a spot on any screen and leave a note. That's how we decide what to build first.</span></div>
+ </div>
  </div>
 </div>
 </section>
