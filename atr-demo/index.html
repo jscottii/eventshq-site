@@ -99,7 +99,7 @@ html[data-mode=dark][data-skin=color]{--acc:#8aa8ff;--accSoft:#1e2640;--side:#1b
 .wl .w-how span{color:var(--mute);font-size:15px}
 @media (max-width:700px){.wl{padding:28px 18px 60px;border-left:0}.w-fixes li{grid-template-columns:1fr;gap:8px}.w-fixes button{justify-self:start}}
 @media (min-width:760px){.wl{max-width:1440px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);padding:0 clamp(16px,3vw,40px) 0 clamp(20px,3.4vw,48px);align-items:start;border-left:2px solid var(--margin)}
- .w-left{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+ .w-left{position:sticky;top:var(--swh,52px);height:calc(100vh - var(--swh,52px));display:flex;flex-direction:column;justify-content:center;padding:40px 0}
  .w-right{padding:48px 0 96px;border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,44px)}
  .w-right h2:first-child{margin-top:0}
  .wl h1{font-size:clamp(28px,3.6vw,50px)}
@@ -110,6 +110,7 @@ html[data-mode=dark][data-skin=color]{--acc:#8aa8ff;--accSoft:#1e2640;--side:#1b
  .w-fixes .w-now{grid-column:1}
  .w-fixes li>button{grid-column:2;grid-row:1 / span 2;align-self:center}
  .wl .w-how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body:has(#s-welcome.on) #switch{position:sticky;top:0;z-index:40}
 /* tour */
 .tspot{position:fixed;z-index:80;border-radius:10px;pointer-events:none;box-shadow:0 0 0 3px var(--hl),0 0 0 9999px rgb(30 24 18/.46);transition:top .25s,left .25s,width .25s,height .25s}
 .tcard{position:fixed;z-index:81;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:0 14px 40px rgb(30 20 10/.28);padding:16px 18px 14px}
@@ -1834,7 +1835,7 @@ function show(n){i=n;const s=TOUR[i];
  setTimeout(place,600)}
 function stop(){i=-1;spot?.remove();card?.remove();spot=card=null}
 function finish(){stop();history.replaceState(null,'','#board');dispatchEvent(new HashChangeEvent('hashchange'));try{go('today')}catch(e){}scrollTo(0,0)}
-addEventListener('resize',loop);addEventListener('scroll',loop,true);
+const swh=()=>{const sw=document.getElementById('switch');if(sw)document.documentElement.style.setProperty('--swh',sw.offsetHeight+'px')};swh();addEventListener('resize',swh);addEventListener('resize',loop);addEventListener('scroll',loop,true);
 addEventListener('keydown',e=>{if(i<0)return;if(e.key==='Escape')stop();else if(e.key==='ArrowRight'&&!e.target.closest('input,textarea,select,[contenteditable=true]'))TOUR[i].end?finish():show(i+1);else if(e.key==='ArrowLeft'&&i>0&&!e.target.closest('input,textarea,select,[contenteditable=true]'))show(i-1)});
 addEventListener('hashchange',()=>{if(i>=0&&location.hash.slice(1)!==TOUR[i].scr)stop()});
 document.getElementById('s-welcome').addEventListener('click',e=>{const t=e.target.closest('[data-tour]');if(t){scrollTo(0,0);show(+t.dataset.tour);return}
