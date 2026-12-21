@@ -98,11 +98,14 @@ html[data-mode=dark][data-skin=color]{--acc:#8aa8ff;--accSoft:#1e2640;--side:#1b
 .wl .w-how b{display:block;margin-bottom:4px}
 .wl .w-how span{color:var(--mute);font-size:15px}
 @media (max-width:700px){.wl{padding:28px 18px 60px;border-left:0}.w-fixes li{grid-template-columns:1fr;gap:8px}.w-fixes button{justify-self:start}}
-@media (min-width:1000px){.wl{max-width:1440px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;padding:0 40px 0 48px;align-items:start}
+@media (min-width:760px){.wl{max-width:1440px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);padding:0 clamp(16px,3vw,40px) 0 clamp(20px,3.4vw,48px);align-items:start;border-left:2px solid var(--margin)}
  .w-left{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
- .w-right{padding:48px 0 96px;border-left:1px solid var(--rule);padding-left:44px}
+ .w-right{padding:48px 0 96px;border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,44px)}
  .w-right h2:first-child{margin-top:0}
- .wl h1{font-size:clamp(34px,3.6vw,50px)}
+ .wl h1{font-size:clamp(28px,3.6vw,50px)}
+ .wl .w-lead{font-size:clamp(15px,1.3vw,18px)}
+ .wl .w-lead.mute{font-size:clamp(14px,1.15vw,16px)}
+ .wl .w-go button{padding:10px 14px}
  .w-fixes li{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;column-gap:24px}
  .w-fixes .w-now{grid-column:1}
  .w-fixes li>button{grid-column:2;grid-row:1 / span 2;align-self:center}
