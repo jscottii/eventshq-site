@@ -66,11 +66,80 @@ html[data-mode=dark][data-skin=color]{--acc:#8aa8ff;--accSoft:#1e2640;--side:#1b
 .looks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <nav id="switch" aria-label="Mockup screens">
-<a href="#board">Team lead's app</a><a href="#review">Before updates go out</a><a href="#attendee">Attendee's phone</a><a href="#parent">Parent's phone</a><a href="#host">Host's phone</a><a href="#signup">Sign-up</a>
+<a href="#welcome">Start here</a><a href="#board">Team lead's app</a><a href="#review">Before updates go out</a><a href="#attendee">Attendee's phone</a><a href="#parent">Parent's phone</a><a href="#host">Host's phone</a><a href="#signup">Sign-up</a>
 </nav>
 <div class="looks shut"><button type="button" class="lkt" id="lkt" aria-expanded="false">Look and layout</button><div class="lk" role="group" aria-label="Try a layout"><span class="mute">Layout</span><button type="button" data-layout="side" aria-pressed="true">Side menu</button><button type="button" data-layout="top" aria-pressed="false">Top tabs</button><button type="button" data-layout="tiles" aria-pressed="false">Home tiles</button></div>
 <div class="lk" role="group" aria-label="Light or dark"><span class="mute">Mode</span><button type="button" data-md="light" aria-pressed="true">Light</button><button type="button" data-md="dark" aria-pressed="false">Dark</button><button type="button" data-md="auto" aria-pressed="false">Match device</button></div>
 <div class="lk" role="group" aria-label="Try a look"><span class="mute">Look</span><button type="button" data-skin="calm" aria-pressed="true">Calm</button><button type="button" data-skin="sign" aria-pressed="false">Signage</button><button type="button" data-skin="color" aria-pressed="false">Color-coded</button></div></div>
+
+<!-- ============================ WELCOME ============================ -->
+<style>
+#s-welcome{background:var(--bg);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);min-height:calc(100vh - 50px)}
+.wl{max-width:900px;margin:0 auto;padding:44px 28px 80px;border-left:2px solid var(--margin)}
+.wl .w-kick{font-family:var(--hand);font-size:26px;color:var(--mute);transform:rotate(-1.5deg);display:inline-block;margin-bottom:6px}
+.wl h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;max-width:18ch;margin:0 0 16px}
+.wl .w-lead{font-size:18px;max-width:60ch;margin:0 0 10px}
+.wl .w-lead.mute{font-size:16px}
+.wl .w-go{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 8px}
+.wl .w-go button{min-height:48px;padding:10px 20px;font-size:16px}
+.wl .w-note{font-family:var(--hand);font-size:21px;color:var(--mute);margin-left:4px}
+.wl h2{margin:52px 0 6px;font-size:24px}
+.wl h2+p{color:var(--mute);margin:0 0 14px;max-width:60ch}
+.w-fixes{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.w-fixes li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr) auto;gap:20px;align-items:start;padding:18px 0;border-bottom:1px solid var(--rule)}
+.w-fixes .w-was{font-weight:700;font-size:17px;line-height:1.35}
+.w-fixes .w-was .prob{font-weight:700}
+.w-fixes .w-now{font-size:16px}
+.w-fixes .w-now b{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-bottom:2px}
+.w-fixes button{white-space:nowrap}
+.wl .w-how{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:6px}
+.wl .w-how div{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px}
+.wl .w-how b{display:block;margin-bottom:4px}
+.wl .w-how span{color:var(--mute);font-size:15px}
+@media (max-width:700px){.wl{padding:28px 18px 60px;border-left:0}.w-fixes li{grid-template-columns:1fr;gap:8px}.w-fixes button{justify-self:start}}
+/* tour */
+.tspot{position:fixed;z-index:80;border-radius:10px;pointer-events:none;box-shadow:0 0 0 3px var(--hl),0 0 0 9999px rgb(30 24 18/.46);transition:top .25s,left .25s,width .25s,height .25s}
+.tcard{position:fixed;z-index:81;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:0 14px 40px rgb(30 20 10/.28);padding:16px 18px 14px}
+.tcard .t-n{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.tcard .t-n button{min-height:0;padding:2px 4px;border:0;background:none;color:var(--mute);font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.tcard h3{font-size:19px;margin:4px 0 6px}
+.tcard p{margin:0 0 14px;font-size:15.5px;line-height:1.5}
+.tcard .t-b{display:flex;gap:8px;justify-content:flex-end}
+.tcard .t-bar{height:3px;background:var(--rule);border-radius:2px;margin:0 0 12px;overflow:hidden}
+.tcard .t-bar i{display:block;height:100%;background:var(--acc)}
+.tcard.t-dock{left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto}.tcard.t-dock.t-top{top:12px!important;bottom:auto}
+@media (prefers-reduced-motion:reduce){.tspot{transition:none}}
+</style>
+<section class="screen" id="s-welcome">
+<div class="wl">
+ <span class="w-kick">A mockup for ATR, June 2027</span>
+ <h1>One app that keeps every team, host family and attendee on the same page.</h1>
+ <p class="w-lead">ATR brings about 800 people plus the families hosting them. Today a single change, like a sick volunteer or a host who backs out, gets passed along by text threads and phone calls, and someone always hears last.</p>
+ <p class="w-lead mute">The app puts each change in one place, shows who it touches, and sends each person only their part. Nothing here is built yet. It's a clickable picture of what we'd build, with sample names and numbers.</p>
+ <div class="w-go"><button type="button" class="main" data-tour="0">Take the 2 minute tour</button><button type="button" data-explore>Look around on my own</button></div>
+ <span class="w-note">Tip: you can leave comments anywhere with the Comments button.</span>
+
+ <h2>What goes wrong now, and what the app does instead</h2>
+ <p>These are the problems we keep running into. Tap Show me to jump to that part of the tour.</p>
+ <ul class="w-fixes">
+  <li><div class="w-was"><span class="prob">A host family cancels</span> the morning of, and three guests have nowhere to sleep.</div><div class="w-now"><b>With the app</b>It shows up at the top of the lead's Today list. They pick a new home from the best fits, and the guest, the new host and the driver each get their own message.</div><button type="button" data-tour="1">Show me</button></li>
+  <li><div class="w-was"><span class="prob">Everyone hears a different story</span> because the update went out in five group chats.</div><div class="w-now"><b>With the app</b>Before anything is sent, you see every person a change touches and read each message. Updates wait 10 seconds so you can undo.</div><button type="button" data-tour="2">Show me</button></li>
+  <li><div class="w-was"><span class="prob">A volunteer gets sick</span> and nobody knows everything they were covering.</div><div class="w-now"><b>With the app</b>Report someone sick lists everything they were doing that weekend and suggests who covers each part.</div><button type="button" data-tour="6">Show me</button></li>
+  <li><div class="w-was"><span class="prob">Parents find out late</span> when something comes up with their kid.</div><div class="w-now"><b>With the app</b>Each family gets a page from the check-in text. Both parents get every update, and if it isn't seen within 3 minutes, someone calls.</div><button type="button" data-tour="7">Show me</button></li>
+  <li><div class="w-was"><span class="prob">Lunch for 800 backs up</span> in one room while the crew guesses at table setups.</div><div class="w-now"><b>With the app</b>Groups eat in different spaces sized to fit, and the setup crew gets a seat diagram for every room.</div><button type="button" data-tour="8">Show me</button></li>
+  <li><div class="w-was"><span class="prob">Nobody's sure where to be</span> once the schedule changes for rain.</div><div class="w-now"><b>With the app</b>Each team sees the whole day next to its own schedule, and attendees see what's happening now and what's next.</div><button type="button" data-tour="10">Show me</button></li>
+ </ul>
+
+ <h2>Getting around the mockup</h2>
+ <p>The tabs at the top switch between who's looking.</p>
+ <div class="w-how">
+  <div><b>Team lead's app</b><span>What leads and team members use. Change "Viewing as" to see each team's version.</span></div>
+  <div><b>Phones</b><span>What attendees, parents and hosts see. No app or login, it opens from a text or email link.</span></div>
+  <div><b>Before updates go out</b><span>The review screen that shows who a change reaches before it's sent.</span></div>
+  <div><b>Comments</b><span>Pick a spot on any screen and leave a note. That's how we decide what to build first.</span></div>
+ </div>
+</div>
+</section>
 
 <!-- ============================ APP ============================ -->
 <style>
@@ -1644,9 +1713,9 @@ document.querySelector('.looks').onclick=e=>{const md=e.target.closest('[data-md
 function layout(k){S.layout=k;if(k==='tiles')S.view='home';else if(S.view==='home')S.view=TEAMS[S.team].home;document.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layout===k));render();try{localStorage.setItem('atr-layout',k)}catch(e){}}
 try{const k=localStorage.getItem('atr-layout');if(k)layout(k)}catch(e){}
 try{const k=localStorage.getItem('atr-skin');if(k)skin(k)}catch(e){}
-const SCR=['board','review','attendee','parent','host','signup'];
+const SCR=['welcome','board','review','attendee','parent','host','signup'];
 try{if(self!==top&&location.hash)document.body.classList.add('embedded')}catch(e){document.body.classList.add('embedded')}
-function route(){const k=SCR.includes(location.hash.slice(1))?location.hash.slice(1):'board';
+function route(){const h=location.hash.slice(1),k=SCR.includes(h)?h:(h?'board':'welcome');
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+k));
  document.querySelectorAll('#switch a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+k))}
 addEventListener('hashchange',route);
@@ -1657,7 +1726,7 @@ const cmSaveLocal=a=>{try{localStorage.setItem('atr-comments',JSON.stringify(a))
 async function cmLoad(){try{const r=await fetch(`${CM.url}?select=*&page=eq.${CM.page}&order=created_at.asc`,{headers:{apikey:CM.key}});if(!r.ok)throw 0;CM.list=await r.json();CM.shared=true}catch(e){CM.shared=false;CM.list=cmLocal()}cmDraw()}
 async function cmAdd(c){if(CM.shared){try{const r=await fetch(CM.url,{method:'POST',headers:{apikey:CM.key,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(c)});if(!r.ok)throw 0;const [row]=await r.json();CM.list.push(row);cmDraw();return true}catch(e){CM.shared=false}}
  const row={...c,id:'l'+Date.now(),created_at:new Date().toISOString()};const a=cmLocal();a.push(row);cmSaveLocal(a);CM.list=a;cmDraw();return true}
-const where=()=>{const scr=location.hash.slice(1)||'board';return{screen:scr,view:scr==='board'?S.view:'',team:scr==='board'?S.team:''}};
+const where=()=>{const scr=location.hash.slice(1)||'welcome';return{screen:scr,view:scr==='board'?S.view:'',team:scr==='board'?S.team:''}};
 const whereLabel=c=>{const s={board:'Team lead\u2019s app',review:'Before updates go out',attendee:'Attendee\u2019s phone',parent:'Parent\u2019s phone',host:'Host\u2019s phone',signup:'Sign-up'}[c.screen]||c.screen;const v=c.view&&AREAS.find(a=>a[0]===c.view);return s+(v?`, ${v[1]}`:'')+(c.team&&c.team!=='lead'?`, as ${TEAMSHED[c.team]||c.team}`:'')};
 const here=c=>{const w=where();return c.screen===w.screen&&(c.screen!=='board'||c.view===w.view)};
 function cmDraw(){const n=CM.list.length;$('cmBtn').innerHTML=`Comments${n?` <span class="cmn">${n}</span>`:''}`;
@@ -1701,5 +1770,60 @@ render();drawStand();drawAtt();drawParent();drawHost();drawReg();route();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#reg input,#reg select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+/* ================= welcome page and guided tour ================= */
+(()=>{
+const TOUR=[
+ {scr:'board',v:'today',sel:'.todo',t:'Start on Today',p:'This is what an event lead sees Saturday morning. Everything that needs someone is here, most urgent first, and each item has the button that fixes it.'},
+ {scr:'board',v:'today',sel:'.todo [data-go="homes"]',up:'li',t:'A host family cancels',p:'The Wangs cancelled this morning, so Daniel, Sam and Joel need a new place. The lead picks from homes that fit instead of starting another group text.'},
+ {scr:'review',sel:'#rvStand .rv header',run:()=>{try{drawStand()}catch(e){}},t:'See who a change touches',p:'Moving Daniel to the Kim home reaches 5 people. The app lists every one of them before anything goes out.'},
+ {scr:'review',sel:'#rvStand .rp',t:'Each person gets their own message',p:'Daniel hears where he\u2019s staying now. Paul gets asked if he can take one more. You can edit any message or switch text or email off, and sending waits 10 seconds so you can undo.'},
+ {scr:'attendee',sel:'#att .change',run:()=>document.querySelector('[data-a="daniel"]')?.click(),t:'What Daniel sees',p:'His page opens from the text, no app or login. The change is highlighted at the top and the rest of his weekend sits right under it.'},
+ {scr:'host',sel:'#hostP .change',t:'Hosts answer right there',p:'Grace sees that one more guest is coming and can say yes or no. Hosts can back out of hosting or lending their car separately.'},
+ {scr:'board',v:'today',sel:'#sickBtn',t:'Someone calls in sick',p:'One button. It lists everything they were doing this weekend, suggests who covers each part, then shows the same review of who hears what. Try it after the tour.'},
+ {scr:'parent',sel:'#parentP .change',run:()=>document.querySelector('[data-pa="alert"]')?.click(),t:'Parents hear first',p:'Each family gets a page from the check-in text. When Ava is upset, her parents see it here and get a text. Both parents get every update, and if it isn\u2019t seen within 3 minutes, someone calls.'},
+ {scr:'board',v:'layouts',sel:'#view .canvas',t:'Room setups the crew can follow',p:'The setup lead enters the headcount and table type and the room arranges itself. It flags tight walkways and blocked exits, and the crew sees the same diagram on their Today.'},
+ {scr:'board',v:'food',sel:'#view .eatgrid',t:'Lunch without one long line',p:'Instead of eating in waves, groups eat in different spaces. Each space shows its seats and serving lines, so we know before June whether it fits.'},
+ {scr:'board',v:'sched',sel:'#view .two',t:'Every team sees the whole day',p:'The full event schedule sits next to the team\u2019s own, with a line for right now. A rain plan or room swap updates both.'},
+ {scr:'board',v:'today',sel:'#cmBtn',t:'Tell us what\u2019s missing',p:'This is a mockup, not a finished app. Click Comments, pick a spot on any screen and leave a note. That\u2019s how we\u2019ll decide what gets built first.',end:1}
+];
+let i=-1,spot,card,raf;
+const $$=s=>document.querySelector(s);
+function el(){const s=TOUR[i];let e=$$(s.sel);if(e&&s.up)e=e.closest(s.up)||e;return e}
+function place(){if(i<0)return;const e=el();if(!e){spot.style.cssText+='width:0;height:0';return}
+ const vw=innerWidth,vh=innerHeight,r=e.getBoundingClientRect(),pad=8;
+ const x=Math.max(6,r.left-pad),y=Math.max(6,r.top-pad),w=Math.min(vw-6,r.right+pad)-x,h=Math.min(vh-6,r.bottom+pad)-y;
+ Object.assign(spot.style,{left:x+'px',top:y+'px',width:Math.max(0,w)+'px',height:Math.max(0,h)+'px'});
+ card.classList.remove('t-dock','t-top');card.style.left=card.style.top='';
+ const cw=card.offsetWidth,ch=card.offsetHeight,g=14;
+ if(vw<640){card.classList.add('t-dock');card.classList.toggle('t-top',r.top+r.height/2>vh*.55&&r.top>vh*.4);return}
+ let L,T;
+ if(vh-(y+h)>ch+g+6){T=y+h+g;L=x}
+ else if(y>ch+g+6){T=y-ch-g;L=x}
+ else if(vw-(x+w)>cw+g+6){L=x+w+g;T=y}
+ else if(x>cw+g+6){L=x-cw-g;T=y}
+ else{L=vw-cw-16;T=vh-ch-16}
+ L=Math.min(Math.max(12,L),vw-cw-12);T=Math.min(Math.max(12,T),vh-ch-12);
+ card.style.left=L+'px';card.style.top=T+'px'}
+function loop(){cancelAnimationFrame(raf);raf=requestAnimationFrame(place)}
+function show(n){i=n;const s=TOUR[i];
+ if(location.hash.slice(1)!==s.scr){history.replaceState(null,'','#'+s.scr);dispatchEvent(new HashChangeEvent('hashchange'))}
+ if(s.v){try{const tp=document.getElementById('team');if(tp.value!=='lead'){tp.value='lead';tp.dispatchEvent(new Event('change'))}go(s.v)}catch(e){console.error(e)}}
+ if(s.run)s.run();
+ if(!spot){spot=document.createElement('div');spot.className='tspot';card=document.createElement('div');card.className='tcard';card.setAttribute('role','dialog');card.setAttribute('aria-live','polite');card.setAttribute('aria-label','Tour');document.body.append(spot,card);
+  card.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.t==='next')TOUR[i].end?finish():show(i+1);else if(b.dataset.t==='back')show(i-1);else if(b.dataset.t==='end')stop()}}
+ card.innerHTML=`<div class="t-bar"><i style="width:${(i+1)/TOUR.length*100}%"></i></div><div class="t-n"><span>${i+1} of ${TOUR.length}</span><button type="button" data-t="end">End tour</button></div><h3>${s.t}</h3><p>${s.p}</p><div class="t-b">${i?'<button type="button" data-t="back">Back</button>':''}<button type="button" class="main" data-t="next">${s.end?'Finish':'Next'}</button></div>`;
+ setTimeout(()=>{const e=el();if(e){const r=e.getBoundingClientRect();const ph=innerWidth<640;e.style.scrollMarginTop='72px';if(r.top<70||r.bottom>innerHeight*(ph?.55:1)-40)e.scrollIntoView({block:ph||r.height>innerHeight*.6?'start':'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}place();card.querySelector('[data-t="next"]').focus({preventScroll:true})},120);
+ setTimeout(place,600)}
+function stop(){i=-1;spot?.remove();card?.remove();spot=card=null}
+function finish(){stop();history.replaceState(null,'','#board');dispatchEvent(new HashChangeEvent('hashchange'));try{go('today')}catch(e){}scrollTo(0,0)}
+addEventListener('resize',loop);addEventListener('scroll',loop,true);
+addEventListener('keydown',e=>{if(i<0)return;if(e.key==='Escape')stop();else if(e.key==='ArrowRight'&&!e.target.closest('input,textarea,select,[contenteditable=true]'))TOUR[i].end?finish():show(i+1);else if(e.key==='ArrowLeft'&&i>0&&!e.target.closest('input,textarea,select,[contenteditable=true]'))show(i-1)});
+addEventListener('hashchange',()=>{if(i>=0&&location.hash.slice(1)!==TOUR[i].scr)stop()});
+document.getElementById('s-welcome').addEventListener('click',e=>{const t=e.target.closest('[data-tour]');if(t){scrollTo(0,0);show(+t.dataset.tour);return}
+ if(e.target.closest('[data-explore]')){location.hash='#board';scrollTo(0,0)}});
+})();
+</script>
+
 </body>
 </html>
